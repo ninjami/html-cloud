@@ -1,6 +1,6 @@
 {
   "name": "html-cloud",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Share an HTML file privately from the command line. Encrypted with AES-256-GCM before upload — the server stores only ciphertext. No account.",
   "type": "module",
   "bin": {

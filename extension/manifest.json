@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "html.cloud — share local HTML",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Open a local HTML file and share it as a zero-knowledge encrypted link in one click. Encryption happens in your browser; the server only ever sees ciphertext.",
   "permissions": ["storage", "clipboardWrite"],
   "host_permissions": ["https://html.cloud/*"],

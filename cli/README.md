@@ -9,10 +9,10 @@ npx html-cloud ./report.html
 
 ```
 Share link (anyone with this can view):
-  https://html.cloud/v/kT4eN7xQ#b3FvXyJq…
+  https://kt4en7xq2a.htmlcloud.page/report#b3FvXyJq…
 
 Edit link (keep private — replace, change expiry, delete):
-  https://html.cloud/e/kT4eN7xQ#9dKw2mPv…
+  https://html.cloud/e/kt4en7xq2a#9dKw2mPv…
 ```
 
 Pipe straight from a generator:
@@ -25,7 +25,7 @@ Changed the file? Update it in place — the share link you already sent out
 now shows the new version:
 
 ```sh
-npx html-cloud ./report.html --update "https://html.cloud/e/kT4eN7xQ#9dKw2mPv…"
+npx html-cloud ./report.html --update "https://html.cloud/e/kt4en7xq2a#9dKw2mPv…"
 ```
 
 ## Why this exists
@@ -53,7 +53,7 @@ Read the full explainer: [html.cloud/security](https://html.cloud/security)
 |---|---|---|
 | `--expires <7\|30\|never>` | Days until the link expires | `30` |
 | `--update <edit-link>` | Replace the content behind an existing share (pass the edit link a previous run printed). The share link stays the same; expiry is unchanged | — |
-| `--name <text>` | Readable name in the share link, e.g. `/v/{id}/q3-report`. Not encrypted — the server and link previews see it | the file's name (none for stdin) |
+| `--name <text>` | Readable name at the end of the share link, e.g. `…/q3-report`. Not encrypted — the server and link previews see it | the file's name (none for stdin) |
 | `--no-name` | Leave the name out of the share link | — |
 | `--url <base>` | Server base URL (or `$HTML_CLOUD_URL`) | `https://html.cloud` |
 | `--no-copy` | Don't copy the share link to the clipboard | copy is on |

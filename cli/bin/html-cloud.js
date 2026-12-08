@@ -30,7 +30,7 @@ Options:
                           the private edit link a previous run printed; the
                           share link stays the same
   --name <text>           Readable name for the share link, e.g.
-                          "Q3 report" -> /v/{id}/q3-report (default: the
+                          "Q3 report" -> .../q3-report (default: the
                           file's name; stdin gets none)
   --no-name               Leave the name out of the link. The name is not
                           encrypted: the server and link previews see it

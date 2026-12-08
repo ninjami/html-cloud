@@ -57,8 +57,17 @@ async function handleShare({ name, data }) {
 
   // Land the user on their live shared document, the same payoff the website's
   // upload gives. The fragment key rides along so the new tab decrypts it.
+  //
+  // A share served from its own host can't see html.cloud's upload registry, so
+  // the tab the owner lands on also gets the edit key, after a dot in the
+  // fragment — the hand-off the website uses (resources/js/share-links.js). The
+  // viewer strips it from the address bar at once; `shareUrl`, the link that is
+  // copied and shown, never carries it.
+  const onShareHost = new URL(viewUrl).origin !== new URL(BASE_URL).origin;
+  const ownerUrl    = onShareHost ? `${shareUrl}.${editFrag}.uploaded` : shareUrl;
+
   let opened = false;
-  try { await chrome.tabs.create({ url: shareUrl }); opened = true; } catch { /* fall back to in-pill link */ }
+  try { await chrome.tabs.create({ url: ownerUrl }); opened = true; } catch { /* fall back to in-pill link */ }
 
   return { ok: true, shareUrl, opened };
 }

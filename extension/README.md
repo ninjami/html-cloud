@@ -8,7 +8,7 @@ in your browser, the server only ever stores ciphertext.
 
 - **Floating Share button** on any local `file:///*.html` page. One click reads the
   file, encrypts it in-browser (AES-256-GCM), uploads only ciphertext, and copies
-  the `/v/{id}#viewKey` share link.
+  the share link (the page's own address plus `#viewKey`).
 - **Unified "Your uploads"** — shares created from the extension are merged into
   html.cloud's device-local uploads registry, so they appear alongside files you
   uploaded from the homepage. Keys never leave the device; nothing syncs to a server.

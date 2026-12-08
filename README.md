@@ -33,7 +33,7 @@ Your browser encrypts the file with AES-256-GCM before anything is uploaded. The
 2. Your browser generates two random keys: a **view key** (AES-256-GCM) and an **edit key**
 3. The file is encrypted in-browser and uploaded as ciphertext
 4. You get two links:
-   - **Share link** `/v/{id}#viewKey` — give this to anyone you want to read the file
+   - **Share link** `https://{id}.htmlcloud.page#viewKey` — give this to anyone you want to read the file
    - **Edit link** `/e/{id}#editKey` — keep this private; it lets you replace the file, change its expiry, or delete it without changing the share link
 5. Files self-destruct after the chosen expiry (7 days, 30 days, or never — 30 days by default)
 
