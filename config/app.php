@@ -17,6 +17,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Abuse Reports
+    |--------------------------------------------------------------------------
+    |
+    | Where the viewer's "Report abuse" link sends reports of phishing, malware
+    | and other abusive shares. Reported documents are removed with the
+    | `documents:takedown` command.
+    |
+    */
+
+    'abuse_email' => env('ABUSE_EMAIL', 'viljami@ninjami.com'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |

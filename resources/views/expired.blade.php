@@ -1,5 +1,5 @@
 @extends('layout')
-@section('title', 'File not found — html.cloud')
+@section('title', ($takenDown ?? false) ? 'Page removed — html.cloud' : 'File not found — html.cloud')
 @section('robots', 'noindex, nofollow')
 
 @section('content')
@@ -16,9 +16,15 @@
           <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
         </svg>
       </div>
-      <h2 class="error-title">This file is gone</h2>
-      <p class="error-body">It may have expired or been removed by its owner.</p>
-      <a href="/" class="error-link">← Share a new file</a>
+      @if ($takenDown ?? false)
+        <h2 class="error-title">This page was removed</h2>
+        <p class="error-body">html.cloud took it down after it was reported as phishing, malware or another scam. If a message sent you here asking you to sign in or pay, don’t trust it.</p>
+        <a href="/" class="error-link">← Back to html.cloud</a>
+      @else
+        <h2 class="error-title">This file is gone</h2>
+        <p class="error-body">It may have expired or been removed by its owner.</p>
+        <a href="/" class="error-link">← Share a new file</a>
+      @endif
     </div>
   </main>
 </div>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\DocumentTakenDown;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -51,4 +52,9 @@ return Application::configure(basePath: dirname(__DIR__))
                 ? response()->json(['error' => 'Not found or expired'], 404)
                 : response()->view('expired', [], 404);
         });
+
+        // A document removed for abuse says so, to visitors and API clients.
+        $exceptions->render(fn (DocumentTakenDown $e, Request $request) => $request->is('api/*')
+            ? response()->json(['error' => 'Removed for abuse'], 410)
+            : response()->view('expired', ['takenDown' => true], 410));
     })->create();

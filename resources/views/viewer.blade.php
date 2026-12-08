@@ -94,6 +94,10 @@
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="3.5" rx="1"/><rect x="2" y="9" width="12" height="3.5" rx="1"/></svg>
         Your uploads
       </a>
+      {{-- Lives in the parent page, so the shared document can't hide or fake it.
+           viewer.js adds the full link (with key) to the mail body, since the
+           page can't be reviewed without it. --}}
+      <a class="hc-badge-report" href="mailto:{{ config('app.abuse_email') }}?subject={{ rawurlencode('Abuse report: '.$doc->id) }}">Report abuse</a>
     </div>
   </div>
 </div>

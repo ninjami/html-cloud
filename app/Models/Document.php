@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Exceptions\DocumentTakenDown;
 use Database\Factories\DocumentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -25,6 +26,7 @@ class Document extends Model
     {
         return [
             'expires_at' => 'datetime',
+            'taken_down_at' => 'datetime',
             'sensitive' => 'boolean',
         ];
     }
@@ -48,11 +50,39 @@ class Document extends Model
 
     /**
      * Route binding never resolves an expired document: to visitors it is gone,
-     * whether or not the prune job has caught up yet.
+     * whether or not the prune job has caught up yet. One taken down for abuse
+     * is refused too, with a 410 that says so.
+     *
+     * @throws DocumentTakenDown
      */
     public function resolveRouteBinding($value, $field = null): ?static
     {
-        return $this->newQuery()->live()->where($field ?? $this->getRouteKeyName(), $value)->first();
+        $document = $this->newQuery()->live()->where($field ?? $this->getRouteKeyName(), $value)->first();
+
+        if ($document?->isTakenDown()) {
+            throw new DocumentTakenDown;
+        }
+
+        return $document;
+    }
+
+    public function isTakenDown(): bool
+    {
+        return $this->taken_down_at !== null;
+    }
+
+    /**
+     * Removes the share for abuse. The content is wiped rather than kept, and
+     * because route binding now refuses the document, the uploader's edit key
+     * can no longer replace or restore it.
+     */
+    public function takeDown(): void
+    {
+        $this->forceFill([
+            'ciphertext' => null,
+            'encrypted_view_key' => '',
+            'taken_down_at' => now(),
+        ])->save();
     }
 
     /**

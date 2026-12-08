@@ -241,4 +241,29 @@ class DocumentApiTest extends TestCase
             $this->assertSame([], $this->get($path)->assertOk()->headers->getCookies(), "{$path} sets a cookie");
         }
     }
+
+    public function test_fetching_a_taken_down_document_returns_410(): void
+    {
+        $document = Document::factory()->takenDown()->create();
+
+        $response = $this->getJson("/api/documents/{$document->id}");
+
+        $response->assertGone();
+        $response->assertExactJson(['error' => 'Removed for abuse']);
+    }
+
+    public function test_edit_key_cannot_restore_a_taken_down_document_and_gets_410(): void
+    {
+        $document = Document::factory()->editableWith($this->editKey)->takenDown()->create();
+
+        $response = $this->putJson("/api/documents/{$document->id}", [
+            'edit_key' => $this->editKey,
+            'ciphertext' => 'ZmFrZQ==',
+            'encrypted_view_key' => 'ZmFrZQ==',
+            'size' => 42,
+        ]);
+
+        $response->assertGone();
+        $this->assertNull($document->refresh()->ciphertext);
+    }
 }

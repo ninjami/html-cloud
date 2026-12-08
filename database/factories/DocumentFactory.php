@@ -43,6 +43,15 @@ class DocumentFactory extends Factory
         return $this->state(['expires_at' => now()->subDay()]);
     }
 
+    public function takenDown(): static
+    {
+        return $this->state([
+            'ciphertext' => null,
+            'encrypted_view_key' => '',
+            'taken_down_at' => now(),
+        ]);
+    }
+
     public function permanent(): static
     {
         return $this->state(['expires_at' => null]);

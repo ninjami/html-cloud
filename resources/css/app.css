@@ -853,7 +853,8 @@ html, body {
   background: var(--rule);
   margin-right: 6px;
 }
-.hc-badge-manage {
+.hc-badge-manage,
+.hc-badge-report {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -864,15 +865,19 @@ html, body {
   text-decoration: none;
   white-space: nowrap;
 }
-.hc-badge-manage::before {
+.hc-badge-manage::before,
+.hc-badge-report::before {
   content: "";
   width: 1px;
   height: 14px;
   background: var(--rule);
   margin-right: 6px;
 }
-.hc-badge-manage:hover { text-decoration: underline; }
-.hc-badge-manage.hidden { display: none; }
+.hc-badge-manage:hover,
+.hc-badge-report:hover { text-decoration: underline; }
+.hc-badge-manage.hidden,
+.hc-badge-report.hidden { display: none; }
+.hc-badge-report { color: var(--ink2); font-weight: 400; }
 
 /* ─── Replace in place (viewer, owner only) ─── */
 .replace-drop {

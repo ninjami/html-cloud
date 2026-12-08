@@ -75,6 +75,7 @@ async function main() {
     // Identifies this as someone opening the link, for the daily "opens" total.
     const res = await fetch(`/api/documents/${docId}`, { headers: { 'X-HTML-Cloud-Client': 'viewer' } });
     if (res.status === 404) return showError('File not found', 'This file may have expired or been removed by its owner.');
+    if (res.status === 410) return showError('This page was removed', 'html.cloud took it down after it was reported as phishing, malware or another scam.');
     if (!res.ok) throw new Error('Server error');
     doc = await res.json();
   } catch (err) {
@@ -349,11 +350,26 @@ function setupBadge(shareUrl, isOwner, onDownload) {
   const download  = badge.querySelector('.hc-badge-download');
   const dlLabel   = badge.querySelector('.hc-badge-download-label');
   const manage    = badge.querySelector('.hc-badge-manage');
+  const report    = badge.querySelector('.hc-badge-report');
 
   // Owner-only (this device uploaded it): surface the "Your uploads" link, where
   // management lives. The badge text stays neutral for everyone.
   if (isOwner && manage) {
     manage.classList.remove('hidden');
+  }
+
+  // Everyone else can report the page. The mail carries the full link, key
+  // included — without it nobody at html.cloud can open the page to review it —
+  // and the reporter sees that in the draft before sending.
+  if (report) {
+    if (isOwner) {
+      report.classList.add('hidden');
+    } else {
+      report.href += '&body=' + encodeURIComponent(
+        `I want to report this page (phishing, malware, scam or other abuse):\n\n${shareUrl}\n\n` +
+        'The link includes the decryption key so the page can be reviewed.\n\nWhat is wrong with it:\n'
+      );
+    }
   }
 
   badge.classList.remove('hidden');
