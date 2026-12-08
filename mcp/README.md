@@ -73,7 +73,7 @@ Requires Node.js 20+.
 | `html` | string | The full, self-contained HTML document to share. |
 | `path` | string | Path of a local `.html` file to share instead of passing `html` inline. |
 | `expires` | `7` \| `30` \| `never` | Days until the link expires. Default `30`. |
-| `link_name` | string | Optional readable name added to the share link, e.g. `"Q3 sales report"` gives `/v/{id}/q3-sales-report`. Not encrypted — visible in the link and to the server. Max 80 characters. |
+| `link_name` | string | Optional readable name added to the share link, e.g. `"Q3 sales report"` makes the link end in `/q3-sales-report`. Not encrypted — visible in the link and to the server. Max 80 characters. |
 
 Pass exactly one of `html` or `path`. `path` is for large pages: MCP hosts cap
 the size of a tool argument, so a long report that the assistant has written to

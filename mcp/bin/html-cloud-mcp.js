@@ -92,7 +92,7 @@ const shareHtmlTool = {
         maxLength: 80,
         description:
           'A short, human-readable name added to the share link so it says what it is, ' +
-          'e.g. "Q3 sales report" gives https://html.cloud/v/{id}/q3-sales-report. ' +
+          'e.g. "Q3 sales report" makes the link end in /q3-sales-report. ' +
           'Unlike the page, this name is not encrypted: it is visible in the link and to ' +
           'the server. Use a generic description, and leave it out when the title itself ' +
           'is confidential (names of people, clients, deals, medical or legal matters).',
@@ -186,7 +186,7 @@ const updateHtmlTool = {
 
 serveStdio({
   name: 'html-cloud',
-  version: '0.6.0',
+  version: '0.7.0',
   instructions: INSTRUCTIONS,
   tools: [shareHtmlTool, updateHtmlTool],
 });

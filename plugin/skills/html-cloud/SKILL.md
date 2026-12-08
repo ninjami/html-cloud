@@ -40,10 +40,10 @@ connected, you can use them instead; they do the same thing.
 2. Share it:
 
    ```sh
-   npx -y html-cloud@0.3.1 ./report.html                     # 30 days (default)
-   npx -y html-cloud@0.3.1 ./report.html --expires 7         # 7, 30, or never
-   npx -y html-cloud@0.3.1 ./report.html --name "Q3 report"  # readable link name
-   npx -y html-cloud@0.3.1 ./report.html --no-name           # no name in the link
+   npx -y html-cloud@0.4.0 ./report.html                     # 30 days (default)
+   npx -y html-cloud@0.4.0 ./report.html --expires 7         # 7, 30, or never
+   npx -y html-cloud@0.4.0 ./report.html --name "Q3 report"  # readable link name
+   npx -y html-cloud@0.4.0 ./report.html --no-name           # no name in the link
    ```
 
    It prints a **share link** and an **edit link**.
@@ -56,7 +56,7 @@ Do **not** share a second copy. Update the existing one so the link the user
 already sent keeps working. Pass the **full** revised file, not a diff:
 
 ```sh
-npx -y html-cloud@0.3.1 ./report.html --update "<edit link>"
+npx -y html-cloud@0.4.0 ./report.html --update "<edit link>"
 ```
 
 The share link and the expiry stay the same.

@@ -30,7 +30,7 @@ and you can upload it yourself at [html.cloud](https://html.cloud).
 
 ## What it runs, sends and stores
 
-- **Runs:** `npx -y html-cloud@0.3.1`, a pinned version of the html-cloud CLI
+- **Runs:** `npx -y html-cloud@0.4.0`, a pinned version of the html-cloud CLI
   from npm, with no dependencies. The plugin itself contains no program.
 - **Reads:** only the one `.html` file Claude passes to the command.
   Nothing else from your computer or the conversation.

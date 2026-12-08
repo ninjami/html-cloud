@@ -29,6 +29,19 @@ test('without a link name the share link is just the id', async () => {
   assert.match(shareUrl, /^https:\/\/html\.test\/v\/AbC123xy#[\w-]+$/);
 });
 
+test('the share link uses the address the server gives for the page', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(
+    JSON.stringify({ id: 'abcd123456', view_url: 'https://abcd123456.shares.test' }), { status: 201 });
+  try {
+    const { shareUrl, editUrl } = await shareHtml('<h1>Hi</h1>', { baseUrl: 'https://html.test', linkName: 'Board memo' });
+    assert.match(shareUrl, /^https:\/\/abcd123456\.shares\.test\/board-memo#[\w-]+$/);
+    assert.match(editUrl, /^https:\/\/html\.test\/e\/abcd123456#[\w-]+$/, 'editing stays on the main site');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
 test('the name is never sent to the server with the upload', async () => {
   const { sent } = await shareWith({ linkName: 'Board memo' });
   assert.equal(sent.length, 1);

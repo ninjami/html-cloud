@@ -91,9 +91,9 @@ function links(baseUrl, { id, viewUrl, viewFrag, editFrag }, slug = '') {
  * @param {object} [opts]
  * @param {'7'|'30'|'never'} [opts.expires='30']
  * @param {string} [opts.linkName]  Readable name for the link, e.g. "Q3 sales report"
- *   → /v/{id}/q3-sales-report. Cosmetic, like the filename slug the web upload
+ *   → …/q3-sales-report. Cosmetic, like the filename slug the web upload
  *   adds: it travels in the URL path (so the server sees it) and is never used
- *   to find the document. Omitted, the link is just /v/{id}.
+ *   to find the document. Omitted, the link is just the page's address.
  * @param {string} [opts.baseUrl]  Server base URL (default html.cloud / $HTML_CLOUD_URL).
  * @returns {Promise<{id:string, shareUrl:string, editUrl:string, expires:string}>}
  */
