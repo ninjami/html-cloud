@@ -1,4 +1,5 @@
-import { shareDocument, slugify, viewPath } from './share-core.js';
+import { shareDocument, slugify } from './share-core.js';
+import { ownerUrl } from './share-links.js';
 import { saveUpload, listUploads, findPreviousVersion } from './uploads-store.js';
 import { replaceUpload, checkHtmlFile } from './replace-upload.js';
 
@@ -109,7 +110,7 @@ async function updateExisting(upload, file) {
   try {
     await replaceUpload(upload, file);
     try { sessionStorage.setItem('hc_just_updated', upload.id); } catch { /* ignore */ }
-    window.location.href = `${viewPath(upload.id, upload.slug)}#${upload.viewKey}`;
+    window.location.href = ownerUrl(upload, 'updated');
   } catch (err) {
     console.error(err);
     uploadingState.classList.add('hidden');
@@ -196,7 +197,8 @@ async function shareAsNew(file) {
 
     // Remember this upload on THIS device only (never sent to the server) so the
     // owner can find it again and reach Manage — see uploads-store.js.
-    saveUpload({ id, viewKey: viewFrag, editKey: editFrag, label: file.name, slug, sensitive });
+    const upload = { id, viewKey: viewFrag, editKey: editFrag, label: file.name, slug, sensitive };
+    saveUpload(upload);
 
     // One-shot flag so the viewer can greet the creator with an "uploaded —
     // here's how to share" toast (shown once, only on this device/tab).
@@ -204,8 +206,10 @@ async function shareAsNew(file) {
 
     // Land straight on the live document. In the default (shareable) mode the
     // address bar is the working share link; sensitive docs strip it in-viewer.
-    // The edit key stays out of this URL — it lives in the device registry.
-    window.location.href = `${viewPath(id, slug)}#${viewFrag}`;
+    // The edit key lives in the device registry; it only rides along when the
+    // document is served from another host, which can't read that registry
+    // (see share-links.js).
+    window.location.href = ownerUrl(upload, 'uploaded');
   } catch (err) {
     console.error(err);
     uploadingState.classList.add('hidden');

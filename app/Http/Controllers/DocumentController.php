@@ -7,8 +7,10 @@ use App\Enums\Expiry;
 use App\Enums\StatCounter;
 use App\Models\DailyStat;
 use App\Models\Document;
+use App\Support\ShareLinks;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
@@ -27,16 +29,27 @@ class DocumentController extends Controller
     // upload fails validation instead of being truncated or erroring on insert.
     private const MAX_CIPHERTEXT_CHARS = 14 * 1024 * 1024;
 
-    // GET /v/{document}/{slug?}
+    // GET /v/{document}/{slug?}, or /{slug?} on the document's own share host
     // The slug is cosmetic — only {document} identifies the file. It exists so
     // the link is self-describing and so link previews (WhatsApp, Slack, …) can
     // show a title, which crawlers read from the server-rendered meta tags (they
     // never get the #key). Nothing about the slug is stored.
-    public function viewer(Document $document, ?string $slug = null): View
+    //
+    // A document is served from one host only (see ShareLinks::viewUrl). Asked
+    // for anywhere else — an old link on the main site, say — it redirects; the
+    // browser carries the #key across.
+    public function viewer(Request $request, Document $document, ?string $slug = null): View|RedirectResponse
     {
+        $viewUrl = ShareLinks::viewUrl($document->id, $slug);
+
+        if (parse_url($viewUrl, PHP_URL_HOST) !== $request->getHost()) {
+            return redirect()->away($viewUrl);
+        }
+
         return view('viewer', [
             'doc' => $document,
             'slugTitle' => $slug, // shown verbatim, in slug form
+            'viewBase' => ShareLinks::viewUrl($document->id),
         ]);
     }
 
@@ -69,7 +82,10 @@ class DocumentController extends Controller
             ClientKind::fromRequest($request)?->uploadCounter(),
         );
 
-        return response()->json(['id' => $document->id], 201);
+        return response()->json([
+            'id' => $document->id,
+            'view_url' => ShareLinks::viewUrl($document->id),
+        ], 201);
     }
 
     // GET /api/documents/{document} — ciphertext plus what the client needs to decrypt it
@@ -87,6 +103,7 @@ class DocumentController extends Controller
 
         return response()->json([
             'id' => $document->id,
+            'view_url' => ShareLinks::viewUrl($document->id),
             'ciphertext' => $document->ciphertext,
             'encrypted_view_key' => $document->encrypted_view_key,
             'expires_at' => $document->expires_at?->toIso8601String(),

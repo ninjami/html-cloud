@@ -76,10 +76,12 @@ async function reaching(baseUrl, work) {
   }
 }
 
-function links(baseUrl, { id, viewFrag, editFrag }, slug = '') {
+// `viewUrl` is where the server says the document is served, which may be a host
+// of its own; html-cloud packages from before that only know the path form.
+function links(baseUrl, { id, viewUrl, viewFrag, editFrag }, slug = '') {
   return {
     id,
-    shareUrl: `${baseUrl}${viewPath(id, slug)}#${viewFrag}`,
+    shareUrl: `${viewUrl ?? `${baseUrl}${viewPath(id)}`}${slug ? `/${slug}` : ''}#${viewFrag}`,
     editUrl:  `${baseUrl}/e/${id}#${editFrag}`,
   };
 }

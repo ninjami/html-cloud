@@ -63,7 +63,7 @@ class SecurityHeaders
      */
     private function needsCsp(Request $request): bool
     {
-        return ! $request->routeIs('viewer') && ! Vite::isRunningHot();
+        return ! $request->routeIs('viewer', 'viewer.*') && ! Vite::isRunningHot();
     }
 
     private function policy(string $nonce): string

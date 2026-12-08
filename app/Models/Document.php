@@ -96,10 +96,15 @@ class Document extends Model
         return $raw !== false && hash_equals($this->edit_auth, hash('sha256', $raw));
     }
 
+    /**
+     * Lowercase, so the ID can be the document's own hostname on the share
+     * domain (hostnames ignore case). Two extra characters make up for the
+     * smaller alphabet.
+     */
     public static function generateId(): string
     {
         do {
-            $id = Str::random(8);
+            $id = Str::lower(Str::random(10));
         } while (static::whereKey($id)->exists());
 
         return $id;

@@ -5,7 +5,7 @@
  * runs the exact same encrypt-then-upload path as the website and the CLI.
  */
 
-import { shareDocument, slugify, viewPath } from './vendor/share-core.js';
+import { shareDocument, slugify, shareLink } from './vendor/share-core.js';
 import { b64urlDecode } from './vendor/crypto.js';
 import { BASE_URL } from './config.js';
 
@@ -33,7 +33,7 @@ async function handleShare({ name, data }) {
   const bytes = b64urlDecode(data);
 
   // Same call the homepage makes — keys generated locally, only ciphertext sent.
-  const { id, viewFrag, editFrag } = await shareDocument(bytes, { baseUrl: BASE_URL });
+  const { id, viewUrl, viewFrag, editFrag } = await shareDocument(bytes, { baseUrl: BASE_URL });
 
   const slug = slugify(name);
 
@@ -53,7 +53,7 @@ async function handleShare({ name, data }) {
     [PENDING_KEY]: [entry, ...pending.filter((e) => e.id !== id)],
   });
 
-  const shareUrl = `${BASE_URL}${viewPath(id, slug)}#${viewFrag}`;
+  const shareUrl = shareLink(viewUrl, slug, viewFrag);
 
   // Land the user on their live shared document, the same payoff the website's
   // upload gives. The fragment key rides along so the new tab decrypts it.

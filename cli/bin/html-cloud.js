@@ -13,7 +13,7 @@ import { basename } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import {
-  shareDocument, updateDocument, parseEditLink, slugify, viewPath, MAX_SIZE,
+  shareDocument, updateDocument, parseEditLink, slugify, shareLink as buildShareLink, MAX_SIZE,
 } from '../share-core.js';
 
 const HELP = `
@@ -126,11 +126,11 @@ if (plaintext.length > MAX_SIZE) fail('file is too large (max 10 MB)');
 // as URL fragments; they never leave this process except in the printed links.
 // An update re-uses the document's existing view key (unwrapped locally with
 // the edit key) so the share link that is already out there keeps working.
-let id, viewFrag, editFrag;
+let id, viewUrl, viewFrag, editFrag;
 try {
   // The client header only feeds the server's daily per-client totals.
   const headers = { 'X-HTML-Cloud-Client': 'cli' };
-  ({ id, viewFrag, editFrag } = editLink
+  ({ id, viewUrl, viewFrag, editFrag } = editLink
     ? await updateDocument(editLink.id, editLink.editFrag, plaintext, { baseUrl, headers })
     : await shareDocument(plaintext, { expiresIn: expires, baseUrl, headers }));
 } catch (err) {
@@ -145,7 +145,7 @@ try {
 // the document — the same link without it opens the same page.
 const slug = args.values['no-name'] ? ''
   : slugify(args.values.name ?? (input === '-' ? '' : basename(input)));
-const shareLink = `${baseUrl}${viewPath(id, slug)}#${viewFrag}`;
+const shareLink = buildShareLink(viewUrl, slug, viewFrag);
 
 // Copy only in interactive use — never alter the clipboard from scripts/pipes.
 const copied = !args.values['no-copy'] && process.stdout.isTTY && copyToClipboard(shareLink);

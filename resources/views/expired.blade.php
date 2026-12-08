@@ -5,7 +5,7 @@
 @section('content')
 <div class="shell">
   <header class="topbar">
-    <a href="/" class="wordmark" aria-label="html.cloud"></a>
+    <a href="{{ \App\Support\ShareLinks::mainUrl() }}" class="wordmark" aria-label="html.cloud"></a>
     <span class="topbar-tagline">encrypted in your browser</span>
   </header>
 
@@ -19,11 +19,11 @@
       @if ($takenDown ?? false)
         <h2 class="error-title">This page was removed</h2>
         <p class="error-body">html.cloud took it down after it was reported as phishing, malware or another scam. If a message sent you here asking you to sign in or pay, don’t trust it.</p>
-        <a href="/" class="error-link">← Back to html.cloud</a>
+        <a href="{{ \App\Support\ShareLinks::mainUrl() }}" class="error-link">← Back to html.cloud</a>
       @else
         <h2 class="error-title">This file is gone</h2>
         <p class="error-body">It may have expired or been removed by its owner.</p>
-        <a href="/" class="error-link">← Share a new file</a>
+        <a href="{{ \App\Support\ShareLinks::mainUrl() }}" class="error-link">← Share a new file</a>
       @endif
     </div>
   </main>

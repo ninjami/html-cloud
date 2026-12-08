@@ -33,6 +33,11 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
+  @if (config('app.view_domain'))
+  {{-- Read by resources/js/share-links.js to build share links. --}}
+  <meta name="hc-view-domain" content="{{ config('app.view_domain') }}">
+  @endif
+
   @vite('resources/css/app.css')
   @stack('head')
 </head>

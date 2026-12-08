@@ -1,4 +1,5 @@
 import { decryptViewKeyWithEditKey, b64url, b64urlDecode } from './crypto.js';
+import { viewBase, shareUrl as buildShareUrl, ownerUrl } from './share-links.js';
 import { updateDocument, MAX_SIZE } from './share-core.js';
 import { getUpload } from './uploads-store.js';
 
@@ -76,14 +77,15 @@ async function init() {
   // Re-attach the cosmetic slug if this device remembers it (shareable docs only).
   const owned    = getUpload(docId);
   const slug     = (!doc.sensitive && owned && owned.slug) ? owned.slug : '';
-  const viewPath = slug ? `/v/${docId}/${slug}` : `/v/${docId}`;
-  const shareUrl  = `${location.origin}${viewPath}#${b64url(viewKeyRaw)}`;
+  const viewKey  = b64url(viewKeyRaw);
+  const shareUrl = buildShareUrl(viewBase(docId), slug, viewKey);
   const manageUrl = window.location.href;
 
-  // Show share link. Both the displayed link and "Open" point at the same clean
-  // viewer URL; the viewer recognises the owner from the device-local registry.
+  // Show share link. The displayed link is the one to hand out; "Open" is the
+  // owner's own way in, so on a separate share host it also carries the edit key
+  // for the viewer's replace controls (see share-links.js).
   shareUrlEl.textContent = shareUrl;
-  document.getElementById('open-share').href = shareUrl;
+  document.getElementById('open-share').href = ownerUrl({ id: docId, viewKey, editKey: fragment, slug });
   shareActions.style.opacity = '1';
   shareActions.style.pointerEvents = 'auto';
   document.getElementById('share-card-hint').style.opacity = '1';

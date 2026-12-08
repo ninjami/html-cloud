@@ -1,5 +1,6 @@
 import { importViewKey, decryptBytes, unpackCiphertext, b64url, b64urlDecode } from './crypto.js';
-import { getUpload } from './uploads-store.js';
+import { getUpload, saveUpload } from './uploads-store.js';
+import { shareUrl as buildShareUrl, parseFragment } from './share-links.js';
 import { instrumentDocument } from './frame-shim.js';
 import { replaceUpload, checkHtmlFile } from './replace-upload.js';
 
@@ -26,9 +27,19 @@ function showError(title, body) {
 // link. Sensitive: stripKeyFromAddressBar() removes it once we know.
 // On a reload of a stripped (sensitive) doc the fragment is gone, so fall back to
 // the per-tab cache.
+//
+// The owner's own link to a share on a separate host also carries their edit key
+// (see share-links.js). That part is taken out of the address bar before anything
+// else happens, so the link left there is always the view-only one.
+let handoff = { editKey: '', greeting: '' };
+
 function readKeyFragment() {
-  const fromHash = window.location.hash.slice(1);
-  if (fromHash) return { fragment: fromHash, fromHash: true };
+  const { viewKey, editKey, greeting } = parseFragment(window.location.hash.slice(1));
+  if (editKey) {
+    handoff = { editKey, greeting };
+    history.replaceState(null, '', `${window.location.pathname}#${viewKey}`);
+  }
+  if (viewKey) return { fragment: viewKey, fromHash: true };
   let stored = '';
   try { stored = sessionStorage.getItem(SS_KEY) || ''; } catch { /* sessionStorage unavailable */ }
   return { fragment: stored, fromHash: false };
@@ -50,7 +61,7 @@ function showMissingKeyError() {
   errorBody.textContent =
     'Every working link ends with a key after the #. A complete one looks like this:';
 
-  document.getElementById('mk-url-full').textContent = `${location.host}/v/${docId}`;
+  document.getElementById('mk-url-full').textContent = window.__VIEW_BASE__.replace(/^https?:\/\//, '');
 
   document.getElementById('missing-key-help').classList.remove('hidden');
   loadScreen.classList.add('hidden');
@@ -122,10 +133,23 @@ async function main() {
   // uploaded the doc, it also links to "Your uploads", where management lives.
   // Nothing about the edit key needs to ride along here.
   // Preserve the cosmetic slug from the address bar so re-shared links keep it.
-  const slugSeg  = location.pathname.split('/')[3] || '';
-  const viewPath = slugSeg ? `/v/${docId}/${slugSeg}` : `/v/${docId}`;
-  const shareUrl = `${window.location.origin}${viewPath}#${b64url(viewKeyRaw)}`;
-  const upload   = getUpload(docId);
+  const slugSeg  = window.__DOC_SLUG__ || '';
+  const shareUrl = buildShareUrl(window.__VIEW_BASE__, slugSeg, b64url(viewKeyRaw));
+
+  // First visit by the owner on a separate share host: remember the keys here,
+  // as the upload page did on its own origin. An existing entry is never
+  // overwritten, so a doctored link can't swap out a working edit key.
+  if (handoff.editKey && !getUpload(docId)) {
+    saveUpload({
+      id: docId,
+      viewKey: b64url(viewKeyRaw),
+      editKey: handoff.editKey,
+      label: slugSeg ? `${slugSeg}.html` : '',
+      slug: slugSeg,
+      sensitive: !!doc.sensitive,
+    });
+  }
+  const upload = getUpload(docId);
 
   // Download saves the ORIGINAL plaintext, never the instrumented copy — the shim
   // is our rendering instrumentation and must never end up in the saved file.
@@ -136,7 +160,7 @@ async function main() {
   if (upload?.editKey) setupReplace(upload);
 
   // Just uploaded or updated from this tab? Greet the creator once.
-  const greeting = takeOnce('hc_just_uploaded') ? 'uploaded' : takeOnce('hc_just_updated') ? 'updated' : null;
+  const greeting = handoff.greeting || (takeOnce('hc_just_uploaded') ? 'uploaded' : takeOnce('hc_just_updated') ? 'updated' : null);
   if (greeting === 'uploaded') {
     showToast('Encrypted & uploaded', doc.sensitive
       ? 'Share it with Copy link — the key stays hidden from the address bar.'

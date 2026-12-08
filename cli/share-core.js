@@ -32,7 +32,18 @@ export function slugify(name) {
     .replace(/-+$/, '');
 }
 
-/** Build the viewer path. A slug, when present, makes the link self-describing. */
+/**
+ * The share link for a document: its address as the server gave it (`viewUrl`),
+ * an optional cosmetic slug, and the view key in the fragment.
+ */
+export function shareLink(viewUrl, slug, viewFrag) {
+  return `${viewUrl}${slug ? `/${slug}` : ''}#${viewFrag}`;
+}
+
+/**
+ * Build the viewer path on the server itself. Only a fallback now: the server
+ * says where a document is served (`view_url`), which may be another host.
+ */
 export function viewPath(id, slug) {
   return slug ? `/v/${id}/${slug}` : `/v/${id}`;
 }
@@ -99,7 +110,8 @@ export async function encryptDocument(plaintext) {
  * @param {string}   [opts.baseUrl='']      '' = same-origin; absolute for CLI/extension
  * @param {object}   [opts.headers={}]      extra request headers (extension, CLI)
  * @param {Function} [opts.fetchImpl=fetch] injectable fetch (background worker / Node)
- * @returns {Promise<{ id: string, viewFrag: string, editFrag: string }>}
+ * @returns {Promise<{ id: string, viewUrl: string, viewFrag: string, editFrag: string }>}
+ *   viewUrl is the document's address without slug or key — see shareLink().
  */
 export async function shareDocument(plaintext, {
   expiresIn = '30',
@@ -127,8 +139,8 @@ export async function shareDocument(plaintext, {
     throw new Error(err.error || err.message || `Upload failed (HTTP ${res.status})`);
   }
 
-  const { id } = await res.json();
-  return { id, viewFrag, editFrag };
+  const { id, view_url: viewUrl } = await res.json();
+  return { id, viewUrl: viewUrl ?? `${baseUrl}${viewPath(id)}`, viewFrag, editFrag };
 }
 
 /**
@@ -144,7 +156,7 @@ export async function shareDocument(plaintext, {
  * @param {string}     [opts.baseUrl='']
  * @param {object}     [opts.headers={}]
  * @param {Function}   [opts.fetchImpl=fetch]
- * @returns {Promise<{ id: string, viewFrag: string, editFrag: string }>}
+ * @returns {Promise<{ id: string, viewUrl: string, viewFrag: string, editFrag: string }>}
  */
 export async function updateDocument(id, editFrag, plaintext, {
   baseUrl = '',
@@ -159,13 +171,16 @@ export async function updateDocument(id, editFrag, plaintext, {
   }
 
   const current = await fetchImpl(`${baseUrl}/api/documents/${id}`, { headers });
+  if (current.status === 410) {
+    throw new Error('Document was removed for abuse and can no longer be updated.');
+  }
   if (current.status === 404) {
     throw new Error('Document not found — it may have expired or been deleted.');
   }
   if (!current.ok) {
     throw new Error(`Could not load document (HTTP ${current.status})`);
   }
-  const { encrypted_view_key: encryptedViewKey } = await current.json();
+  const { encrypted_view_key: encryptedViewKey, view_url: viewUrl } = await current.json();
 
   let viewKeyRaw;
   try {
@@ -194,5 +209,5 @@ export async function updateDocument(id, editFrag, plaintext, {
     throw new Error(err.error || err.message || `Update failed (HTTP ${res.status})`);
   }
 
-  return { id, viewFrag: b64url(viewKeyRaw), editFrag: b64url(editKeyRaw) };
+  return { id, viewUrl: viewUrl ?? `${baseUrl}${viewPath(id)}`, viewFrag: b64url(viewKeyRaw), editFrag: b64url(editKeyRaw) };
 }

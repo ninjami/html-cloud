@@ -27,7 +27,7 @@
       <p class="mk-caption">Ask whoever shared the file to send you the complete link.</p>
     </div>
 
-    <a href="/" class="error-link">← Back to html.cloud</a>
+    <a href="{{ \App\Support\ShareLinks::mainUrl() }}" class="error-link">← Back to html.cloud</a>
   </div>
 </div>
 
@@ -90,7 +90,7 @@
         <span class="hc-badge-replace-label">Replace file</span>
       </button>
       <input type="file" class="hc-badge-replace-input" accept=".html,.htm" hidden>
-      <a class="hc-badge-manage hidden" href="{{ route('uploads') }}">
+      <a class="hc-badge-manage hidden" href="{{ \App\Support\ShareLinks::mainUrl('/uploads') }}">
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="3.5" rx="1"/><rect x="2" y="9" width="12" height="3.5" rx="1"/></svg>
         Your uploads
       </a>
@@ -104,6 +104,8 @@
 
 <script>
   window.__DOC_ID__ = @json($doc->id);
+  window.__DOC_SLUG__ = @json($slugTitle ?? '');
+  window.__VIEW_BASE__ = @json($viewBase);
 </script>
 @endsection
 

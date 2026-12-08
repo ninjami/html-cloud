@@ -1,4 +1,5 @@
 import { listUploads, getUpload, removeUpload } from './uploads-store.js';
+import { ownerUrl } from './share-links.js';
 
 const listEl  = document.getElementById('uploads-list');
 const emptyEl = document.getElementById('uploads-empty');
@@ -33,7 +34,7 @@ function render() {
           ${meta ? `<span class="upload-item-meta">${esc(meta)}</span>` : ''}
         </div>
         <div class="upload-item-actions">
-          <a class="link-btn link-btn-ghost-sm" href="/v/${esc(u.id)}${u.slug ? '/' + esc(u.slug) : ''}#${esc(u.viewKey)}" target="_blank" rel="noopener">Open</a>
+          <a class="link-btn link-btn-ghost-sm" href="${esc(ownerUrl(u))}" target="_blank" rel="noopener">Open</a>
           <a class="link-btn link-btn-ghost-sm" href="/e/${esc(u.id)}#${esc(u.editKey)}">Manage</a>
           ${u.editKey ? `<button type="button" class="upload-item-delete" data-delete="${esc(u.id)}">Delete</button>` : ''}
           <button type="button" class="upload-item-forget" data-forget="${esc(u.id)}">Remove from list</button>

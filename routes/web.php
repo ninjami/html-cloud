@@ -2,7 +2,34 @@
 
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\SitemapController;
+use App\Support\ShareLinks;
 use Illuminate\Support\Facades\Route;
+
+// Shares on their own domain (see App\Support\ShareLinks). Registered first so
+// these hosts never fall through to the site's own pages below: a share host
+// serves its document and the API, nothing else.
+if (($viewDomain = ShareLinks::viewDomain()) !== null) {
+    $nothingElse = fn () => abort(404);
+
+    Route::domain('{document}.'.$viewDomain)->group(function () use ($nothingElse) {
+        Route::get('/{slug?}', [DocumentController::class, 'viewer'])
+            ->where('slug', '[A-Za-z0-9-]+')
+            ->name('viewer.share');
+        Route::any('{path}', $nothingElse)->where('path', '(?!api/|up$).+');
+    });
+
+    // The apex holds documents whose mixed-case ID cannot be a hostname. When
+    // the view domain is the main domain itself, /v/ below does that job.
+    if ($viewDomain !== ShareLinks::mainHost()) {
+        Route::domain($viewDomain)->group(function () use ($nothingElse) {
+            Route::get('/v/{document}/{slug?}', [DocumentController::class, 'viewer'])
+                ->where('slug', '[A-Za-z0-9-]+')
+                ->name('viewer.apex');
+            Route::get('/', fn () => redirect()->away(ShareLinks::mainUrl()));
+            Route::any('{path}', $nothingElse)->where('path', '(?!api/|up$).+');
+        });
+    }
+}
 
 Route::view('/', 'home')->name('home');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
@@ -32,7 +59,8 @@ Route::view('/share-internal-document', 'pages.use.internal-document')->name('us
 Route::view('/uploads', 'uploads')->name('uploads');
 
 // {document} binds only live documents; missing or expired ones render the
-// "expired" page with a 404 (see bootstrap/app.php).
+// "expired" page with a 404 (see bootstrap/app.php). With a share domain set,
+// the viewer redirects from here to the document's own address.
 Route::get('/v/{document}/{slug?}', [DocumentController::class, 'viewer'])
     ->where('slug', '[A-Za-z0-9-]+')
     ->name('viewer');

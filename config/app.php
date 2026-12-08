@@ -30,6 +30,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Share Domain
+    |--------------------------------------------------------------------------
+    |
+    | A separate domain that shared documents are served from, one subdomain
+    | per document ({id}.example.page), so an abusive upload cannot get the
+    | main site flagged. It needs a wildcard DNS record and certificate. Leave
+    | unset to serve shares from the site itself at /v/{id}.
+    |
+    */
+
+    'view_domain' => env('VIEW_DOMAIN'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |

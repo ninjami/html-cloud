@@ -46,7 +46,7 @@ class DocumentApiTest extends TestCase
 
         $document = Document::findOrFail($response->json('id'));
 
-        $this->assertMatchesRegularExpression('/^[A-Za-z0-9]{8}$/', $document->id);
+        $this->assertMatchesRegularExpression('/^[a-z0-9]{10}$/', $document->id, 'lowercase, so it can be a hostname');
         $this->assertSame('ZmFrZQ==', $document->ciphertext);
         $this->assertSame(42, $document->size);
         $this->assertFalse($document->sensitive);
@@ -147,10 +147,11 @@ class DocumentApiTest extends TestCase
     {
         $document = Document::factory()->create(['sensitive' => true]);
 
-        $this->getJson("/api/documents/{$document->id}")
+        $this->getJson("http://html.test/api/documents/{$document->id}")
             ->assertOk()
             ->assertExactJson([
                 'id' => $document->id,
+                'view_url' => "http://html.test/v/{$document->id}",
                 'ciphertext' => $document->ciphertext,
                 'encrypted_view_key' => $document->encrypted_view_key,
                 'expires_at' => $document->expires_at->toIso8601String(),
