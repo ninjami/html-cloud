@@ -8,7 +8,7 @@
 
 @php
   // Versioned GitHub release asset — stable across future releases.
-  $mcpbUrl = 'https://github.com/ninjami/html-cloud/releases/download/mcp-v0.6.0/html-cloud.mcpb';
+  $mcpbUrl = 'https://github.com/ninjami/html-cloud/releases/download/mcp-v0.7.0/html-cloud.mcpb';
 @endphp
 
 @push('head')
