@@ -25,9 +25,13 @@ feature is fine. When unsure, ask the user which they prefer.
 
 ## How to share
 
-Use the `html-cloud` command-line tool. It encrypts the page in its own
+Use the `html-cloud` command-line tool that ships with this skill, in
+`scripts/html-cloud.mjs` next to this file. It encrypts the page in its own
 process on the user's computer and uploads only ciphertext. It needs a shell
-and Node.js 20 or later. If you have no shell (for example, in claude.ai
+and Node.js 20 or later, and uses only Node's built-in modules. The commands
+below call it as `node "${CLAUDE_PLUGIN_ROOT}/skills/html-cloud/scripts/html-cloud.mjs"`;
+if that path does not resolve, use the absolute path of `scripts/html-cloud.mjs`
+in this skill's folder. If you have no shell (for example, in claude.ai
 chat), give the user the finished page as a file and tell them they can
 upload it at https://html.cloud to get the same kind of private link.
 
@@ -40,10 +44,10 @@ connected, you can use them instead; they do the same thing.
 2. Share it:
 
    ```sh
-   npx -y html-cloud@0.4.0 ./report.html                     # 30 days (default)
-   npx -y html-cloud@0.4.0 ./report.html --expires 7         # 7, 30, or never
-   npx -y html-cloud@0.4.0 ./report.html --name "Q3 report"  # readable link name
-   npx -y html-cloud@0.4.0 ./report.html --no-name           # no name in the link
+   node "${CLAUDE_PLUGIN_ROOT}/skills/html-cloud/scripts/html-cloud.mjs" ./report.html                     # 30 days (default)
+   node "${CLAUDE_PLUGIN_ROOT}/skills/html-cloud/scripts/html-cloud.mjs" ./report.html --expires 7         # 7, 30, or never
+   node "${CLAUDE_PLUGIN_ROOT}/skills/html-cloud/scripts/html-cloud.mjs" ./report.html --name "Q3 report"  # readable link name
+   node "${CLAUDE_PLUGIN_ROOT}/skills/html-cloud/scripts/html-cloud.mjs" ./report.html --no-name           # no name in the link
    ```
 
    It prints a **share link** and an **edit link**.
@@ -56,7 +60,7 @@ Do **not** share a second copy. Update the existing one so the link the user
 already sent keeps working. Pass the **full** revised file, not a diff:
 
 ```sh
-npx -y html-cloud@0.4.0 ./report.html --update "<edit link>"
+node "${CLAUDE_PLUGIN_ROOT}/skills/html-cloud/scripts/html-cloud.mjs" ./report.html --update "<edit link>"
 ```
 
 The share link and the expiry stay the same.

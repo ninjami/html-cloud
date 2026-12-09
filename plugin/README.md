@@ -10,8 +10,8 @@ html.cloud stores only ciphertext it cannot read. No account, no public URL.
 - **Skill** (`html-cloud`). It tells Claude when a private link fits (client,
   financial, legal, medical or internal material, or pages going outside your
   organisation), how to build a self-contained page, and how to share it with
-  the open-source [`html-cloud`](https://www.npmjs.com/package/html-cloud)
-  command-line tool ([source](https://github.com/ninjami/html-cloud/tree/main/cli)).
+  the open-source `html-cloud` command-line tool, which ships inside the skill
+  ([source](https://github.com/ninjami/html-cloud/tree/main/cli)).
   It also tells Claude to update a page instead of sharing a second copy.
 
 ## Use it
@@ -23,15 +23,16 @@ Q3 numbers") and Claude updates the same page.
 
 ## Where it works
 
-The skill runs `npx html-cloud`, which needs a shell and Node.js 20 or later,
+The skill runs its bundled `html-cloud` script, which needs a shell and Node.js 20 or later,
 so sharing works in **Claude Code** and in **Cowork** sessions on your
 computer. In chat on claude.ai, Claude gives you the page as a file instead,
 and you can upload it yourself at [html.cloud](https://html.cloud).
 
 ## What it runs, sends and stores
 
-- **Runs:** `npx -y html-cloud@0.4.0`, a pinned version of the html-cloud CLI
-  from npm, with no dependencies. The plugin itself contains no program.
+- **Runs:** `node skills/html-cloud/scripts/html-cloud.mjs`, the html-cloud
+  CLI (version 0.4.0) included in the plugin as three readable files. It uses
+  only Node's built-in modules and downloads nothing.
 - **Reads:** only the one `.html` file Claude passes to the command.
   Nothing else from your computer or the conversation.
 - **Sends:** to one host, `https://html.cloud`, only when you share or update
