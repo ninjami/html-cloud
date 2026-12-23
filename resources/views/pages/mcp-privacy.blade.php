@@ -1,13 +1,13 @@
 @extends('pages.content')
 
-@section('title', 'Privacy policy — html.cloud for Claude (plugin and MCP server)')
-@section('description', 'What the html.cloud MCP server, used by the Claude plugin and the Claude Desktop extension, does with your data: HTML is encrypted on your computer before upload and sent only as ciphertext, no personal data, no tracking, no third parties.')
+@section('title', 'Privacy policy — html.cloud for Claude (connector, plugin and MCP server)')
+@section('description', 'What the html.cloud connector, plugin and Claude Desktop extension do with your data: HTML is encrypted on your device before upload and sent only as ciphertext, no personal data, no tracking, no third parties.')
 @section('og_title', 'Privacy policy — html.cloud for Claude')
-@section('og_description', 'HTML is encrypted on your computer before upload and sent only as ciphertext. No personal data, no tracking, no third parties.')
+@section('og_description', 'HTML is encrypted on your device before upload and sent only as ciphertext. No personal data, no tracking, no third parties.')
 @section('canonical', config('app.url') . '/mcp-privacy')
 
 @section('page')
-<div class="content-eyebrow">Claude plugin · Claude Desktop extension · MCP server</div>
+<div class="content-eyebrow">Claude connector · Claude plugin · Claude Desktop extension · MCP server</div>
 <h1 class="content-title">Privacy policy</h1>
 <p class="content-lead">
   The html.cloud MCP server (<code>html-cloud-mcp</code>) is built so that we <em>cannot</em> see
@@ -15,9 +15,30 @@
   extension or add it to another MCP client yourself. The html.cloud plugin for Claude (Claude Code
   and Cowork) shares the same way through the <code>html-cloud</code> command-line tool: it encrypts
   on your computer, reads only the one <code>.html</code> file Claude passes to it, and sends the
-  same data to html.cloud as described below. This page explains exactly what both do with your data.
-  <span class="content-updated">Last updated 2026-11-06.</span>
+  same data to html.cloud as described below. The html.cloud connector works differently and has its
+  own section first. The rest of this page applies to it too, except where it describes the server's
+  tools. <span class="content-updated">Last updated 2026-12-23.</span>
 </p>
+
+<section class="content-section">
+  <h2 class="content-h2">The connector for Claude</h2>
+  <p class="content-p">
+    The connector opens an html.cloud panel inside your conversation. The panel runs in your browser.
+  </p>
+  <ul class="content-list">
+    <li><strong>What reaches the connector's server:</strong> requests from Claude to connect and to open
+        the panel. They contain no page and no conversation. The server has no tool that accepts a page,
+        and if one is sent by mistake it is refused and not stored.</li>
+    <li><strong>Where the page goes:</strong> Claude passes it to the panel, or you drop a file into it.
+        The panel encrypts it in your browser and uploads the ciphertext, with the same accompanying
+        values as listed below.</li>
+    <li><strong>What Claude sees:</strong> the page it shares for you, and the share and edit links, which
+        appear in your conversation. Those links contain the keys, so anyone who can read the
+        conversation can open the page. How Claude handles conversations is covered by Anthropic's own
+        privacy policy.</li>
+    <li><strong>Link name:</strong> a file you drop in uses its file name in the link, unencrypted.</li>
+  </ul>
+</section>
 
 <section class="content-section">
   <h2 class="content-h2">What we collect</h2>
@@ -88,7 +109,8 @@
     Questions or requests: email <a href="mailto:viljami@ninjami.com">viljami@ninjami.com</a> or open an
     issue at <a href="https://github.com/ninjami/html-cloud/issues" rel="noopener" target="_blank">github.com/ninjami/html-cloud</a>.
     The server's source code is in the <code>mcp/</code> directory of that repository, the
-    command-line tool's in <code>cli/</code>, and the plugin's in <code>plugin/</code>.
+    connector's in <code>app/Http/Controllers/McpController.php</code> and
+    <code>resources/js/share-panel.js</code>, the command-line tool's in <code>cli/</code>, and the plugin's in <code>plugin/</code>.
   </p>
 </section>
 @endsection

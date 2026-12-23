@@ -1,12 +1,18 @@
 @extends('pages.content')
 
-@section('title', 'Let Claude share your HTML for you — html.cloud for Claude Desktop')
-@section('description', 'Add html.cloud to Claude so it can privately share the HTML it makes for you — automatically, with a link. One-click install for Claude Desktop, no account, no setup files. Encrypted before upload.')
+@section('title', 'Let Claude share your HTML for you — html.cloud for Claude')
+@section('description', 'Add html.cloud to Claude so it can privately share the HTML it makes for you — with a link. Connect it in one click: no download, no account, no setup files. Encrypted before upload.')
 @section('og_title', 'Let Claude share your HTML privately')
-@section('og_description', 'A one-click Claude Desktop extension that lets Claude turn the HTML it generates into a private, encrypted share link. No account, no setup files.')
+@section('og_description', 'A one-click connector that lets Claude turn the HTML it generates into a private, encrypted share link. No download, no account.')
 @section('canonical', config('app.url') . '/mcp')
 
 @php
+  $connectorUrl = rtrim(config('app.url'), '/').route('mcp.connector', absolute: false);
+  $addToClaudeUrl = 'https://claude.ai/customize/connectors?'.http_build_query([
+      'modal' => 'add-custom-connector',
+      'connectorName' => 'html.cloud',
+      'connectorUrl' => $connectorUrl,
+  ]);
   // Versioned GitHub release asset — stable across future releases.
   $mcpbUrl = 'https://github.com/ninjami/html-cloud/releases/download/mcp-v0.7.0/html-cloud.mcpb';
 @endphp
@@ -16,13 +22,13 @@
 {
   "@@context": "https://schema.org",
   "@@type": "SoftwareApplication",
-  "name": "html.cloud for Claude Desktop",
+  "name": "html.cloud for Claude",
   "url": "{{ config('app.url') }}/mcp",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "macOS, Windows",
+  "operatingSystem": "Web, macOS, Windows",
   "offers": { "@@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "downloadUrl": "{{ $mcpbUrl }}",
-  "description": "A Claude Desktop extension that lets Claude share generated HTML as a private, end-to-end encrypted link."
+  "description": "A connector and Claude Desktop extension that let Claude share generated HTML as a private, end-to-end encrypted link."
 }
 </script>
 <script type="application/ld+json">
@@ -33,22 +39,22 @@
     {
       "@@type": "Question",
       "name": "What does this let Claude do?",
-      "acceptedAnswer": { "@@type": "Answer", "text": "After a one-time install, Claude can take HTML it made for you — a page, report, presentation, or invitation — and turn it into a private share link in the same conversation. Ask for a change afterwards and Claude updates the page at the same link. The file is encrypted before upload, so html.cloud stores only ciphertext it cannot read, and no account is needed." }
+      "acceptedAnswer": { "@@type": "Answer", "text": "Once connected, Claude can take HTML it made for you — a page, report, presentation, or invitation — and turn it into a private share link in the same conversation. Ask for a change afterwards and Claude updates the page at the same link. The file is encrypted before upload, so html.cloud stores only ciphertext it cannot read, and no account is needed." }
     },
     {
       "@@type": "Question",
       "name": "Do I need to install anything technical?",
-      "acceptedAnswer": { "@@type": "Answer", "text": "No. For Claude Desktop you download one file and double-click it — Claude Desktop installs it and includes everything it needs to run, so there is no separate software to set up and no config files to edit." }
+      "acceptedAnswer": { "@@type": "Answer", "text": "No. You add html.cloud to Claude as a connector, with nothing to download. There is also an extension for Claude Desktop: one file you double-click, with everything it needs included." }
     },
     {
       "@@type": "Question",
       "name": "Is my HTML private when Claude shares it?",
-      "acceptedAnswer": { "@@type": "Answer", "text": "Yes. It is encrypted with AES-256-GCM on your computer before anything is uploaded. The key to read it lives in the share link after the # and is never sent to a server, so html.cloud only ever stores ciphertext." }
+      "acceptedAnswer": { "@@type": "Answer", "text": "Yes. It is encrypted with AES-256-GCM on your own device before anything is uploaded. The key to read it lives in the share link after the # and is never sent to a server, so html.cloud only ever stores ciphertext." }
     },
     {
       "@@type": "Question",
       "name": "Does it cost anything or need an account?",
-      "acceptedAnswer": { "@@type": "Answer", "text": "No. The extension and html.cloud are free, and there is no account to create." }
+      "acceptedAnswer": { "@@type": "Answer", "text": "No. The connector, the extension and html.cloud are free, and there is no account to create." }
     }
   ]
 }
@@ -133,13 +139,44 @@
 </script>
 
 <p class="content-p mcp-demo-note">
-  Claude encrypts the page on your computer before it's uploaded, so not even we can
+  The page is encrypted on your device before it's uploaded, so not even we can
   read it. <a href="{{ route('security') }}">See how that works →</a>
 </p>
 
 <section class="content-section">
-  <h2 class="content-h2">Add it to Claude Desktop</h2>
-  <p class="content-p">One file, one click — Claude Desktop has everything it needs built in.</p>
+  <h2 class="content-h2">Add it to Claude</h2>
+  <p class="content-p">Nothing to download. html.cloud opens as a small panel inside your conversation.</p>
+  <ol class="steps">
+    <li class="step">
+      <span class="step-num">1</span>
+      <div class="step-body">
+        <p><strong>Add the html.cloud connector.</strong> Claude opens with the details filled in; confirm, then click <em>Connect</em>.</p>
+        <a class="btn-download" href="{{ $addToClaudeUrl }}" rel="noopener" target="_blank">Add to Claude</a>
+        <p class="btn-sub">Or add a custom connector yourself: <code>{{ $connectorUrl }}</code></p>
+      </div>
+    </li>
+    <li class="step">
+      <span class="step-num">2</span>
+      <div class="step-body">
+        <p><strong>Ask Claude to open it.</strong> Say <em>“Open the html.cloud share panel.”</em></p>
+      </div>
+    </li>
+    <li class="step">
+      <span class="step-num">3</span>
+      <div class="step-body">
+        <p><strong>Ask Claude to share your page.</strong> Claude asks before it uses the panel; click <em>Allow</em>. The page is encrypted in the panel, in your browser, and you get your link.</p>
+        <p>If Claude can't use the panel for you, save the page as an <code>.html</code> file and drop it into the panel. On Team and Enterprise plans, an owner has to add the connector first.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="content-section">
+  <h2 class="content-h2">Or install the Claude Desktop extension</h2>
+  <p class="content-p">
+    The extension does the same without a panel, and can share a finished <code>.html</code> file straight from your computer,
+    which suits large pages. One file, with everything it needs built in.
+  </p>
   <ol class="steps">
     <li class="step">
       <span class="step-num">1</span>
@@ -162,7 +199,7 @@
       <span class="step-num">3</span>
       <div class="step-body">
         <p><strong>Click Install.</strong> That's it — no accounts, no terminal, no settings to edit. The first time Claude uses it, you'll be asked to allow it; click <em>Allow</em>.</p>
-        <p><strong>About the red warning.</strong> Claude Desktop shows the same "access to everything on your computer" box for every extension installed from a file rather than from its built-in directory — it isn't about html.cloud specifically. This one is open source, about 500 lines with no third-party dependencies, which you can <a href="https://github.com/ninjami/html-cloud/tree/main/mcp" rel="noopener" target="_blank">read on GitHub</a>, talks to one host (html.cloud), and sends only encrypted content. Extensions installed from Claude's directory don't show the warning; we're working on getting listed.</p>
+        <p><strong>About the red warning.</strong> Claude Desktop shows the same "access to everything on your computer" box for every extension installed from a file rather than from its built-in directory — it isn't about html.cloud specifically. This one is open source, about 500 lines with no third-party dependencies, which you can <a href="https://github.com/ninjami/html-cloud/tree/main/mcp" rel="noopener" target="_blank">read on GitHub</a>, talks to one host (html.cloud), and sends only encrypted content. The connector above doesn't install anything, so it has no such warning.</p>
       </div>
     </li>
   </ol>
@@ -196,7 +233,7 @@
   @include('partials.route-demo')
 
   <p class="content-p">
-    That switch is real — you'll see it when you install the extension (manual setups use
+    That switch is real — you'll see it when you install the Claude Desktop extension (manual setups use
     <code>HTML_CLOUD_PREFER=always</code>). <a href="{{ route('vs.artifacts') }}">More on when to use which →</a>
   </p>
 </section>
@@ -228,7 +265,7 @@
   <div class="faq">
     <details class="faq-item">
       <summary>Is my HTML really private?</summary>
-      <p>Yes. It's encrypted with AES-256-GCM on your own computer before anything is uploaded. The key to read it lives in the link after the <code>#</code> and is never sent to us, so html.cloud only ever stores scrambled bytes it can't read. The extension is <a href="https://github.com/ninjami/html-cloud" rel="noopener" target="_blank">open source</a>, so anyone can verify that.</p>
+      <p>Yes. It's encrypted with AES-256-GCM on your own device before anything is uploaded: in the panel in your browser if you use the connector, or on your computer if you use the extension. The key to read it lives in the link after the <code>#</code> and is never sent to us, so html.cloud only ever stores scrambled bytes it can't read. Claude itself does see the page and its links, since it wrote the page and hands you the links. All of it is <a href="https://github.com/ninjami/html-cloud" rel="noopener" target="_blank">open source</a>, so anyone can verify that.</p>
     </details>
     <details class="faq-item">
       <summary>Do I need an account, or to pay?</summary>
@@ -236,7 +273,7 @@
     </details>
     <details class="faq-item">
       <summary>Do I need to install Node or anything else?</summary>
-      <p>Not for Claude Desktop — it includes everything the extension needs. (The Claude Code and manual setups above use Node.js, which is a free one-time install.)</p>
+      <p>Not for the connector or the Claude Desktop extension. (The Claude Code and manual setups above use Node.js, which is a free one-time install.)</p>
     </details>
     <details class="faq-item">
       <summary>Who can see a page I shared?</summary>
@@ -252,7 +289,7 @@
     </details>
     <details class="faq-item">
       <summary>Does it work in Cowork?</summary>
-      <p>Yes, in Cowork sessions linked to the computer the extension is installed on — Claude Desktop passes the extension through to the session. It won't appear in cloud-only Cowork sessions that aren't linked to a computer; for those, ask for your share link in a regular chat, or paste the finished HTML into one and ask Claude to share it.</p>
+      <p>The extension does, in Cowork sessions linked to the computer the extension is installed on — Claude Desktop passes the extension through to the session. It won't appear in cloud-only Cowork sessions that aren't linked to a computer; for those, ask for your share link in a regular chat, or paste the finished HTML into one and ask Claude to share it.</p>
     </details>
     <details class="faq-item">
       <summary>Prefer to do it yourself?</summary>
