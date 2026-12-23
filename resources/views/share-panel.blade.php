@@ -66,7 +66,7 @@
 </head>
 <body>
 <header>
-  @include('partials.cloud-mark', ['size' => 22])
+  @include('partials.logo-mark', ['size' => 22])
   <h1>Private share</h1>
 </header>
 <p id="status" role="status">Ready. Your page is encrypted here in your browser, so html.cloud can't read it.</p>

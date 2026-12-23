@@ -36,7 +36,7 @@ $rows = [
             <span><b>Claude artifact</b><small>in the chat · publish if it's public</small></span>
           </span>
           <span class="route-badge route-badge-cloud">
-            @include('partials.cloud-mark', ['size' => 16])
+            @include('partials.logo-mark', ['size' => 16])
             <span><b>html.cloud</b><small>encrypted · private link</small></span>
           </span>
         </span>

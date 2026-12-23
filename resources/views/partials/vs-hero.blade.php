@@ -11,7 +11,7 @@ $links = $links ?? [];
 @endphp
 <div class="vs-hero">
   <div class="vs-card vs-card-us">
-    @include('partials.cloud-mark', ['size' => 26])
+    @include('partials.logo-mark', ['size' => 26])
     <span class="vs-name">html.cloud</span>
   </div>
   <span class="vs-divider" aria-hidden="true">vs</span>
