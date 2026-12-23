@@ -25,7 +25,7 @@
     {
       "@@type": "Question",
       "name": "How does Claude know when to use html.cloud?",
-      "acceptedAnswer": { "@@type": "Answer", "text": "With the html.cloud extension installed, Claude is told to use html.cloud for sensitive, confidential, or client material and for anything going to people outside your organisation, and to keep using its own artifacts for casual pages. If you would rather never publish an artifact, an install-time switch makes html.cloud the default for every share." }
+      "acceptedAnswer": { "@@type": "Answer", "text": "Ask for it: with html.cloud added to Claude, say \"share this privately with html.cloud\". The Claude Desktop extension goes further: Claude is told to use html.cloud for sensitive, confidential, or client material and for anything going to people outside your organisation, and to keep using its own artifacts for casual pages. If you would rather never publish an artifact, an install-time switch makes html.cloud the default for every share." }
     }
   ]
 }
@@ -52,7 +52,7 @@
   <p class="content-p">
     Keep using artifacts by default. html.cloud steps in when the page is sensitive or has to
     reach someone outside your organisation — and you can make it the default for everything
-    with one switch when you install the extension.
+    with one switch in the Claude Desktop extension.
   </p>
   @include('partials.route-demo')
 </section>
@@ -68,8 +68,8 @@
     someone who isn't in your Claude workspace.
   </p>
   <p class="content-p">
-    That gap is what html.cloud fills. The page is encrypted with AES-256-GCM in your browser (or by the
-    Claude extension, on your computer) before anything is uploaded. The key rides after the
+    That gap is what html.cloud fills. The page is encrypted with AES-256-GCM in your browser, or by the
+    Claude Desktop extension on your computer, before anything is uploaded. The key rides after the
     <code class="accent">#</code> in the link, which browsers never send to servers, so we store only
     ciphertext we cannot read. The recipient opens the link like any web page — no account, no Claude,
     nothing to install. When you're done, set it to expire or delete it.
@@ -97,7 +97,8 @@
 <section class="content-section">
   <h2 class="content-h2">How Claude picks, once it's connected</h2>
   <p class="content-p">
-    With the <a href="{{ route('mcp') }}">html.cloud extension</a> installed, Claude gets a standing
+    Once you've <a href="{{ route('mcp') }}">added html.cloud to Claude</a>, ask for it by name: "share this
+    privately with html.cloud". The Claude Desktop extension goes further and gives Claude a standing
     instruction: use html.cloud for sensitive, confidential, or client material and for anything going
     to people outside your organisation; keep using artifacts for casual pages; ask when unsure. So you
     don't have to think about it — say "share this with the client" and a private link comes back; say
@@ -123,7 +124,7 @@
     </details>
     <details class="faq-item">
       <summary>How does Claude know when to use html.cloud?</summary>
-      <p>The extension tells it: html.cloud for sensitive material and anything leaving your organisation,
+      <p>You ask for it. If you use the Claude Desktop extension, it also tells Claude: html.cloud for sensitive material and anything leaving your organisation,
         artifacts for casual pages. A switch at install time makes html.cloud the default for everything
         if you prefer.</p>
     </details>

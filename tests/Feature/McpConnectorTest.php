@@ -130,5 +130,6 @@ class McpConnectorTest extends TestCase
 
         $response->assertSee('href="https://claude.ai/directory/connectors/html-cloud"', false);
         $response->assertSee('<code>https://html.test/api/mcp</code>', false);
+        $response->assertSeeInOrder(['Add to Claude', 'How to use it', 'Claude Desktop extension'], false);
     }
 }

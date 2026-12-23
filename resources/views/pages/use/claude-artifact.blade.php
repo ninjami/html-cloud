@@ -63,7 +63,7 @@
 </p>
 
 <div class="content-callout content-callout-top">
-  <strong>Using Claude Desktop?</strong> Skip the download entirely — connect html.cloud to
+  <strong>Working in Claude?</strong> Skip the download entirely — connect html.cloud to
   Claude once, then just ask it to share what it made. <a href="{{ route('mcp') }}">Let Claude share for you →</a>
 </div>
 

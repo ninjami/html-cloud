@@ -2,15 +2,19 @@
 
 /* ─── Design tokens: Swiss signal (light + auto dark) ─── */
 :root {
+  /* The page is a warm white; anything that should stand out on it is --surface.
+     --paper is a quieter fill for use inside those surfaces. */
+  --page:        #faf7f1;
+  --surface:     #ffffff;
+  --paper:       #f3efe7;
   --bg:          #ffffff;
-  --paper:       #f4f4f6;
   --ink:         #0a0a0a;
   --ink2:        #3a3a3a;
   --ink3:        #6b6b6b;
   --rule:        rgba(10,10,10,0.12);
   --rule-strong: rgba(10,10,10,0.26);
   --accent:        #2348ff;
-  --accent-soft:   rgba(35,72,255,0.09);
+  --accent-soft:   #eaedff; /* solid, so it stays blue on the warm page */
   --accent-strong: #1b3ae0;
   --accent-on:     #ffffff;
   /* Intentionally-dark branded surfaces (server card, code, story) — fixed in both modes */
@@ -30,6 +34,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --page:        #0e0f13;
+    --surface:     #17191f;
     --bg:          #0e0f13;
     --paper:       #191b21;
     --ink:         #eaeaec;
@@ -53,7 +59,7 @@
 html, body {
   height: 100%;
   margin: 0;
-  background: var(--bg);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 14px;
@@ -206,7 +212,7 @@ html, body {
   max-width: 960px;
   flex: 1;
   min-height: 380px;
-  background: var(--paper);
+  background: var(--surface);
   border: 1.5px dashed var(--rule-strong);
   border-radius: var(--radius);
   padding: 48px 32px;
@@ -305,7 +311,7 @@ html, body {
   justify-content: center;
   gap: 14px;
   padding: 48px 32px;
-  background: var(--paper);
+  background: var(--surface);
   border: 1.5px solid var(--accent);
   border-radius: var(--radius);
   text-align: center;
@@ -412,7 +418,7 @@ html, body {
   margin-top: 36px;
   width: 100%;
   max-width: 760px;
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   padding: 24px 26px;
@@ -440,7 +446,7 @@ html, body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  background: var(--bg);
+  background: var(--page);
   border: 1px solid var(--rule);
   border-radius: 8px;
   margin-bottom: 10px;
@@ -572,7 +578,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg);
+  background: var(--page);
   z-index: 10;
 }
 .loading-inner,
@@ -728,6 +734,7 @@ html, body {
   width: 100%;
   height: 100%;
   border: none;
+  background: #fff; /* what a page without its own background expects */
 }
 
 /* ─── Floating html.cloud badge (overlays the document frame) ─── */
@@ -1027,7 +1034,7 @@ html, body {
   gap: 16px;
   flex-wrap: wrap;
   padding: 14px 16px;
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
 }
@@ -1337,7 +1344,7 @@ html, body {
   padding: 14px 18px;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background: var(--paper);
+  background: var(--surface);
 }
 .vs-card-us {
   border-color: var(--accent);
@@ -1511,7 +1518,7 @@ html, body {
   gap: 16px;
   max-width: 560px;
   padding: 20px 20px 22px;
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 16px;
 }
@@ -1537,7 +1544,7 @@ html, body {
 }
 .mcp-msg-claude {
   align-self: flex-start;
-  background: var(--bg);
+  background: var(--page);
   border: 1px solid var(--rule);
   color: var(--ink2);
   border-top-left-radius: 4px;
@@ -1643,7 +1650,7 @@ html, body {
 .route-demo {
   margin-top: 18px;
   padding: 16px 18px 18px;
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 16px;
 }
@@ -1754,8 +1761,8 @@ html, body {
   .route-arrow-line { animation: none; }
 }
 
-/* Download button (MCP page). Scoped to .content-col to out-specify `.content-col a`. */
-.content-col a.btn-download {
+/* Main button (MCP page). Scoped to .content-col to out-specify `.content-col a`. */
+.content-col a.btn-main {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -1770,8 +1777,9 @@ html, body {
   text-decoration: none;
   transition: background 0.15s;
 }
-.content-col a.btn-download:hover { background: var(--accent-strong); text-decoration: none; }
-.btn-download svg { flex-shrink: 0; }
+.content-col a.btn-main:hover { background: var(--accent-strong); text-decoration: none; }
+/* The lesser-used ways to connect, folded away */
+.other-ways .faq-item p + .content-codeblock { margin-top: 10px; }
 .btn-sub {
   margin: 8px 0 0;
   font-size: 12.5px;
@@ -1922,7 +1930,7 @@ html, body {
 .sx-key-arc svg { width: 100%; height: 100%; display: block; }
 .sx-arc-label {
   position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
-  background: var(--bg); padding: 2px 12px;
+  background: var(--page); padding: 2px 12px;
   font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--accent); display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
 }
@@ -1940,7 +1948,7 @@ html, body {
 
 /* The shareable link, broken into id + #key */
 .sx-linkcard {
-  background: var(--paper); border: 1px solid var(--rule);
+  background: var(--surface); border: 1px solid var(--rule);
   border-radius: 10px; overflow: hidden; margin-top: 30px;
 }
 .sx-linkcard-head {
@@ -2020,17 +2028,8 @@ img.content-image {
 }
 
 /* ─── "Swiss signal" homepage theme (scoped to .home-swiss) ─── */
-/* The page itself is a warm white, so white surfaces (the drop zone above all)
-   stand out from it. Dark mode does the same with a lighter surface. */
 .home-swiss {
-  --page: #faf7f1;
-  --surface: #ffffff;
-  --paper: #f3efe7;
-  background: var(--page);
   font-family: "Inter", var(--sans);
-}
-@media (prefers-color-scheme: dark) {
-  .home-swiss { --page: #0e0f13; --surface: #17191f; --paper: #191b21; }
 }
 .home-swiss .topbar {
   padding-block: 18px;
@@ -2288,7 +2287,6 @@ img.content-image {
 }
 
 /* ─── Stronger Swiss treatment for opted-in content pages (.swiss-page) ─── */
-.swiss-page { background: var(--bg); }
 .swiss-page .sx-hero .sx-eyebrow { color: var(--accent); }
 .swiss-page .sx-lede,
 .swiss-page .sx-story-lead,
@@ -2314,12 +2312,12 @@ img.content-image {
   letter-spacing: -0.015em;
 }
 .swiss-page .sx-j-card { border-radius: 8px; }
-.swiss-page .sx-j-card.device { background: var(--paper); border: 1px solid var(--rule); }
+.swiss-page .sx-j-card.device { background: var(--surface); border: 1px solid var(--rule); }
 .swiss-page .sx-j-card.server { border-radius: 8px; }
-.swiss-page .sx-linkcard { background: var(--paper); border-radius: 8px; border-color: var(--rule); }
+.swiss-page .sx-linkcard { background: var(--surface); border-radius: 8px; border-color: var(--rule); }
 .swiss-page .sx-linkcard-head { border-bottom-color: var(--rule); }
 .swiss-page .sx-story { border-radius: 10px; }
-.swiss-page .sx-arc-label { background: var(--bg); }
+.swiss-page .sx-arc-label { background: var(--page); }
 
 /* Marketing content pages (.content-*) in the stronger Swiss style */
 .swiss-page .content-eyebrow { color: var(--accent); }
@@ -2331,7 +2329,7 @@ img.content-image {
   color: var(--ink);
 }
 .swiss-page .vs-card {
-  background: var(--paper);
+  background: var(--surface);
   border-color: var(--rule);
   border-radius: 8px;
 }
@@ -2730,6 +2728,7 @@ img.content-image {
 @media (max-width: 720px) {
   .home-swiss .shred { margin-top: 48px; }
   .shred-title { font-size: 25px; }
+  .shred-stage { margin-inline: -24px; }
   .shred-scene { width: 200%; animation: shred-pan var(--t) infinite; }
   .shred-steps { grid-template-columns: 1fr; gap: 14px; text-align: left; }
   .shred-more { justify-content: flex-start; }
@@ -2747,6 +2746,7 @@ img.content-image {
   .shred-link-x { transform: translateX(183px); }
   .shred-link-y { transform: translateY(-36px); }
   .shred-scene { width: 100%; }
+  .shred-stage { margin-inline: 0; }
 }
 
 /* ─── Homepage: hero subline ─── */
