@@ -11,23 +11,24 @@ import { shareDocument, updateDocument, parseEditLink, shareLink, slugify, MAX_S
 
 const PANEL_CLIENT = { 'X-HTML-Cloud-Client': 'mcp' };
 const PANEL_EXPIRIES = ['7', '30', 'never'];
-const HTML_INPUT = { type: 'string', description: 'The complete, self-contained HTML document' };
+const HTML_INPUT = { type: 'string', description: 'The complete HTML document, with CSS and scripts inline' };
 
-// Claude first sees only the first line of each description.
+// Claude first sees only the first line of each description. Directory policy: say
+// what the tool does, with no instructions for the model or mentions of other tools.
 export const PANEL_TOOLS = [
   {
     name: 'share_page',
     title: 'Encrypt and share page',
-    description: 'Encrypt a complete HTML page in this panel and return a private share link and an edit link.\n'
-      + 'Pass one document with inline CSS and scripts; relative paths will not resolve. Give the user the share '
-      + 'link to send, and tell them the edit link is private: it can change or delete the page.',
+    description: 'Encrypts a complete HTML page in this panel, uploads it, and returns a share link and an edit link.\n'
+      + 'Anyone with the share link can read the page. Anyone with the edit link can change or delete it. '
+      + 'Relative paths in the page do not resolve.',
     inputSchema: {
       type: 'object',
       properties: {
         html: HTML_INPUT,
         name: {
           type: 'string',
-          description: 'Optional short name shown in the link. Not encrypted: leave it out when the title is confidential',
+          description: 'Optional short name shown in the link. It is not encrypted, so it can be read by html.cloud',
         },
         expires: { type: 'string', enum: PANEL_EXPIRIES, description: 'Days until the link expires (default 30)' },
       },
@@ -38,8 +39,8 @@ export const PANEL_TOOLS = [
   {
     name: 'update_page',
     title: 'Update shared page',
-    description: 'Replace a page that is already shared, keeping the same share link. Needs its edit link.\n'
-      + 'Pass the full revised document, not a diff. The expiry stays the same.',
+    description: 'Replaces a page that is already shared, keeping the same share link. Requires its edit link.\n'
+      + 'The whole page is replaced. The expiry stays the same.',
     inputSchema: {
       type: 'object',
       properties: {

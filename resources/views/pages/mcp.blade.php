@@ -150,7 +150,7 @@
     <li class="step">
       <span class="step-num">1</span>
       <div class="step-body">
-        <p><strong>Add the html.cloud connector.</strong> Claude opens with the details filled in; confirm, then click <em>Connect</em>.</p>
+        <p><strong>Add the html.cloud connector.</strong> Claude opens with the details filled in; confirm them and click <em>Add</em>.</p>
         <a class="btn-download" href="{{ $addToClaudeUrl }}" rel="noopener" target="_blank">Add to Claude</a>
         <p class="btn-sub">Or add a custom connector yourself: <code>{{ $connectorUrl }}</code></p>
       </div>
@@ -158,11 +158,17 @@
     <li class="step">
       <span class="step-num">2</span>
       <div class="step-body">
-        <p><strong>Ask Claude to open it.</strong> Say <em>“Open the html.cloud share panel.”</em></p>
+        <p><strong>Connect it.</strong> Adding it isn't always enough: if html.cloud shows a <em>Connect</em> button in your <a href="https://claude.ai/customize/connectors" rel="noopener" target="_blank">connectors</a>, click it. There's nothing to sign in to.</p>
       </div>
     </li>
     <li class="step">
       <span class="step-num">3</span>
+      <div class="step-body">
+        <p><strong>Ask Claude to open it.</strong> In a new chat, say <em>“Open the html.cloud share panel.”</em> If Claude goes looking for a website instead, the connector isn't connected yet.</p>
+      </div>
+    </li>
+    <li class="step">
+      <span class="step-num">4</span>
       <div class="step-body">
         <p><strong>Ask Claude to share your page.</strong> Claude asks before it uses the panel; click <em>Allow</em>. The page is encrypted in the panel, in your browser, and you get your link.</p>
         <p>If Claude can't use the panel for you, save the page as an <code>.html</code> file and drop it into the panel. On Team and Enterprise plans, an owner has to add the connector first.</p>

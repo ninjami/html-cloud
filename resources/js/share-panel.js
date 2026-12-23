@@ -91,7 +91,7 @@ async function callPanelTool(params) {
   const reply = (text) => ({ content: [{ type: 'text', text }] });
   try {
     const { share, edit, note } = await run(pageTask(params));
-    return reply(`Share link: ${share}\nEdit link (private, only for the user): ${edit}\n${note}`);
+    return reply(`Share link: ${share}\nEdit link (private, only for the user: it can change or delete the page): ${edit}\n${note}`);
   } catch (err) {
     // A normal result, not isError, so that Claude can read what to correct.
     return reply(`Nothing was uploaded. ${err.message}`);

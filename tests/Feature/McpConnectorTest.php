@@ -46,6 +46,11 @@ class McpConnectorTest extends TestCase
         $response->assertJsonCount(1, 'result.tools');
         $response->assertJsonPath('result.tools.0.name', 'open_share_panel');
         $response->assertJsonPath('result.tools.0._meta.ui.resourceUri', self::PANEL);
+        $this->assertDoesNotMatchRegularExpression(
+            '/share_page|update_page|do not|never|must/i',
+            $response->json('result.tools.0.description'),
+            'The directory does not allow instructions or other tools in a tool description.',
+        );
         $response->assertSee('"inputSchema":{"type":"object","properties":{},"additionalProperties":false}', false);
     }
 

@@ -93,11 +93,16 @@ class McpController extends Controller
             'instructions' => 'html.cloud shares an HTML page as a private, encrypted link. Call '.self::OPEN_PANEL
                 .' to open the panel, then pass the finished HTML to the panel\'s own share_page tool, which encrypts it'
                 .' in the user\'s browser. To change a page that is already shared, use the panel\'s update_page tool'
-                .' with its edit link, so the share link stays the same. Never send page content to this server.',
+                .' with its edit link, so the share link stays the same. The optional link name is not encrypted, so leave it out'
+                .' when the title is confidential. Never send page content to this server.',
         ];
     }
 
     /**
+     * The directory's policy: a tool description says what the tool does, and
+     * holds no instructions for the model or mentions of other tools. Guidance
+     * on using the panel belongs in initialize() and in tool results.
+     *
      * @return array<string, mixed>
      */
     private function openPanelTool(): array
@@ -105,9 +110,9 @@ class McpController extends Controller
         return [
             'name' => self::OPEN_PANEL,
             'title' => 'Open private share panel',
-            'description' => 'Open the html.cloud panel, for sharing an HTML page as a private, encrypted link or updating one'
-                .' already shared. Takes no input: do not send the page here. The panel has its own share_page and update_page'
-                .' tools, which encrypt the page in the user\'s browser before upload.',
+            'description' => 'Opens the html.cloud panel in the conversation. In the panel, an HTML page is encrypted in the user\'s'
+                .' browser and shared as a private link, or a page that is already shared is updated at the same link.'
+                .' Takes no input.',
             'inputSchema' => ['type' => 'object', 'properties' => (object) [], 'additionalProperties' => false],
             'annotations' => [
                 'title' => 'Open private share panel',
