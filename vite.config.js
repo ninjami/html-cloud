@@ -11,7 +11,7 @@ export default defineConfig({
                 'resources/js/editor.js',
                 'resources/js/uploads-page.js',
                 'resources/js/claude-story.js',
-                'resources/js/uth-anim.js',
+                'resources/js/shred-story.js',
                 'resources/js/who-uses.js',
             ],
             refresh: true,

@@ -10,8 +10,8 @@
     </p>
     <h2 class="cs-title" id="cs-title">Made it with Claude? Ask Claude to share it.</h2>
     <p class="cs-lead">
-      Claude encrypts the page on your computer and hands you a private link. Ask for a
-      change later and the same link shows the new version — nothing to re-send.
+      Your page is encrypted on your device, and Claude hands you a private link. Ask for a
+      change later and the same link shows the new version.
     </p>
     <ol class="cs-phases" aria-label="How it goes">
       <li data-phase="1">Make it with Claude</li>
@@ -20,7 +20,8 @@
       <li data-phase="4">Update, same link</li>
     </ol>
     <a class="cs-cta" href="{{ route('mcp') }}">Add html.cloud to Claude →</a>
-    <p class="cs-cta-sub">Claude Desktop and Claude Code · free · no account</p>
+    <p class="cs-cta-sub">Free · no html.cloud account</p>
+    <a class="cs-why-more" href="{{ route('vs.artifacts') }}">Why not just publish the artifact?</a>
   </div>
 
   <div class="cs-stage is-static" id="claude-story" data-step="7" aria-hidden="true">
@@ -44,7 +45,7 @@
           <div class="cs-reply">
             <span class="cs-locked">
               <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="8" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
-              Encrypted on your computer
+              Encrypted on your device
             </span>
             Anyone with this link can open it:
             <span class="cs-link">html.cloud/v/kT4eN7xQ/q3-report#b3Fv…</span>
@@ -75,28 +76,5 @@
       </div>
       <span class="cs-viewer-note">What the board sees · no account needed</span>
     </div>
-  </div>
-
-  <div class="cs-why">
-    <h3 class="cs-why-title">Why not just publish the artifact?</h3>
-    <p class="cs-why-lead">Publishing is right for pages meant for everyone. For the ones that aren’t:</p>
-    <ul class="cs-why-list">
-      <li>
-        <b>Encrypted, not just private</b>
-        A shared artifact lives on Anthropic’s servers as a normal page. html.cloud only ever
-        holds ciphertext — not even we can read it.
-      </li>
-      <li>
-        <b>No Claude account to open it</b>
-        Outside your organisation, an artifact needs a public link (an admin setting on Team and
-        Enterprise) or a Claude account for each reader. An html.cloud link opens in any browser.
-      </li>
-      <li>
-        <b>Gone when you say so</b>
-        Artifact links stay up until you unshare them. html.cloud links can expire after 7 or
-        30 days — or never — and you can delete one anytime.
-      </li>
-    </ul>
-    <a class="cs-why-more" href="{{ route('vs.artifacts') }}">Claude artifacts vs html.cloud, in detail →</a>
   </div>
 </section>

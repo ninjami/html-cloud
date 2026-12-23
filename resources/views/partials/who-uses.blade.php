@@ -17,30 +17,15 @@ $roles = [
         'ours' => 'One private link for every investor. Fix a typo and it updates in place.',
     ],
     [
-        'key' => 'designer',
-        'name' => 'Designer',
-        'tag' => 'Prototypes before launch',
-        'story' => 'A landing page the client wants to click through before launch.',
-        'ours' => 'Opens like the real site — for nobody but the client.',
-    ],
-    [
         'key' => 'analyst',
         'name' => 'Analyst',
         'tag' => 'Dashboards for outsiders',
         'story' => 'A dashboard of company numbers for a partner outside your workspace.',
         'ours' => 'No account needed to open it. Delete it when the project ends.',
     ],
-    [
-        'key' => 'lead',
-        'name' => 'Team lead',
-        'tag' => 'Incident reports',
-        'story' => 'The 3 a.m. incident report a customer is waiting for.',
-        'ours' => 'A clean, readable report that expires in 7 days.',
-    ],
 ];
 @endphp
 <section class="who" id="who-uses" aria-labelledby="who-title">
-  <p class="who-eyebrow">Real situations</p>
   <h2 class="who-title" id="who-title">AI makes the page. Sending it shouldn’t make it public.</h2>
 
   <div class="who-tabs" role="tablist" aria-label="Who sends private pages">

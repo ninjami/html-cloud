@@ -15,7 +15,7 @@ class HomePageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Share an HTML file in seconds.', false);
-        $response->assertSee('hd-hero-window', false);
+        $response->assertSee('One .html file, up to 10 MB.', false);
         $response->assertSee('id="dropzone"', false);
     }
 
@@ -40,12 +40,12 @@ class HomePageTest extends TestCase
         $response->assertSee(route('vs.artifacts'), false);
     }
 
-    public function test_home_page_explains_the_key_in_the_link_and_links_to_the_details(): void
+    public function test_home_page_shows_what_happens_to_a_file_and_links_to_the_details(): void
     {
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('The key lives in the link.', false);
+        $response->assertSee('Shredded before it leaves your browser', false);
         $response->assertSee(route('security').'#threat-model', false);
         $this->get(route('security'))->assertSee('id="threat-model"', false);
     }
@@ -56,8 +56,8 @@ class HomePageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('not a public page.', false);
-        $response->assertSeeInOrder(['id="dropzone"', 'id="who-uses"', 'id="claude-story"'], false);
-        foreach (['consultant', 'founder', 'designer', 'analyst', 'lead'] as $role) {
+        $response->assertSeeInOrder(['id="dropzone"', 'id="shred-stage"', 'id="who-uses"', 'id="claude-story"'], false);
+        foreach (['consultant', 'founder', 'analyst'] as $role) {
             $response->assertSee("id=\"who-panel-{$role}\"", false);
         }
     }
