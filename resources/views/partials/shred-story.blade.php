@@ -1,10 +1,10 @@
 {{-- "What happens to your file", for people who will never read /security: a page
      goes through a shredder at the edge of your browser, html.cloud gets the
-     strips, and the link carries the key that puts it back together.
+     strips and passes them on, and only when the link's key lands on the lock in
+     the other browser does the page appear.
 
-     One conveyor, two layers moving as one: the readable page shows only inside
-     the browsers, the strips only between them (see the two clip paths). All
-     motion is CSS (app.css); shred-story.js pauses it off screen. With reduced
+     One conveyor, two layers moving as one: the readable page shows only before
+     the shredder, the strips only after it (see the two clip paths). All motion is CSS (app.css); shred-story.js pauses it off screen. With reduced
      motion the three resting states show at once. --}}
 @php
   $strips = ['q7#xK2vR9m', 'Zp4&dL8wT1', 'e9Hs%3nBu6', 'V2k!yG7cQx', 'f5Rj@8MaW3', 'N6t$bE1zPo', 'h3XcU*9iL4', 'D8w^rS5vK7'];
@@ -17,8 +17,8 @@
   <div class="shred-stage" id="shred-stage" aria-hidden="true">
     <svg class="shred-scene" viewBox="0 -44 820 262" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <defs>
-        <clipPath id="shred-in-browsers"><path d="M0 -44H227V218H0ZM593 -44H820V218H593Z"/></clipPath>
-        <clipPath id="shred-between"><path d="M227 -44H593V218H227Z"/></clipPath>
+        <clipPath id="shred-before"><path d="M0 -44H227V218H0Z"/></clipPath>
+        <clipPath id="shred-after"><path d="M227 -44H820V218H227Z"/></clipPath>
         <g id="shred-page">
           <rect width="96" height="120" rx="3" class="shred-paper"/>
           <text x="10" y="21" class="shred-page-title">Our offer</text>
@@ -38,7 +38,7 @@
       </defs>
 
       {{-- The link's route, over the top: it never passes through html.cloud. --}}
-      <path d="M227 14C290 -34 530 -34 593 14" class="shred-route"/>
+      <path d="M227 14C320 -44 650 -66 698 108" class="shred-route"/>
 
       {{-- The three places --}}
       <g class="shred-ink">
@@ -59,8 +59,8 @@
       <use href="#shred-heap" x="362" y="61" class="shred-kept"/>
 
       {{-- The conveyor --}}
-      <g clip-path="url(#shred-in-browsers)"><g class="shred-move"><use href="#shred-page" x="62" y="54"/></g></g>
-      <g clip-path="url(#shred-between)">
+      <g clip-path="url(#shred-before)"><g class="shred-move"><use href="#shred-page" x="62" y="54"/></g></g>
+      <g clip-path="url(#shred-after)" class="shred-bits">
         <g class="shred-move">
           @foreach ($strips as $i => $strip)
             <g class="shred-strip" style="--x:{{ $heap[$i][0] }}px;--y:{{ $heap[$i][1] + 7 }}px;--r:{{ $heap[$i][2] }}deg">
@@ -71,27 +71,30 @@
         </g>
       </g>
 
-      {{-- Resting states, for reduced motion only --}}
-      <g class="shred-still">
-        <use href="#shred-heap" x="362" y="61"/><use href="#shred-page" x="662" y="54"/>
+      {{-- The other browser: locked until the link lands --}}
+      <use href="#shred-page" x="650" y="54" class="shred-result"/>
+      <g class="shred-lock">
+        <circle cx="698" cy="114" r="21" class="shred-ink shred-fill-accent"/>
+        <path d="M695 114L691.5 124H704.5L701 114Z" class="shred-keyhole"/><circle cx="698" cy="109" r="5.5" class="shred-keyhole"/>
       </g>
 
-      {{-- The two machines, on top of what passes through them --}}
-      <g class="shred-ink shred-machine shred-machine-in">
+      {{-- Resting states, for reduced motion only --}}
+      <g class="shred-still">
+        <use href="#shred-heap" x="362" y="61"/><use href="#shred-page" x="650" y="54"/>
+      </g>
+
+      {{-- The shredder, on top of what passes through it --}}
+      <g class="shred-ink shred-machine">
         <path d="M208 42C222 40 236 41 247 43C249 90 248 140 246 184C234 186 220 186 209 184C207 140 206 90 208 42Z" class="shred-fill-accent"/>
         <path d="M227 56V170" class="shred-teeth"/>
       </g>
-      <g class="shred-ink shred-machine shred-machine-out">
-        <path d="M574 42C588 40 602 41 613 43C615 90 614 140 612 184C600 186 586 186 575 184C573 140 572 90 574 42Z" class="shred-fill-accent"/>
-        <path d="M590 111L586 129H600L596 111Z" class="shred-keyhole"/><circle cx="593" cy="106" r="7.5" class="shred-keyhole"/>
-      </g>
 
-      <g class="shred-link-x"><g class="shred-link-y">
+      <g class="shred-link-move">
         <rect x="184" y="0" width="86" height="28" rx="14" class="shred-link"/>
         <circle cx="202" cy="14" r="4.6" class="shred-link-key"/>
         <path d="M206.6 14H221M216 14V18.5M221 14V18.5" class="shred-link-key"/>
         <text x="230" y="18.5" class="shred-link-text">link</text>
-      </g></g>
+      </g>
     </svg>
   </div>
 
@@ -106,7 +109,7 @@
     </li>
     <li>
       <b>With your link</b>
-      It holds the key. Whoever you send it to sees the page, whole again.
+      They get the shreds too, and the key in your link restores the page.
     </li>
   </ol>
 

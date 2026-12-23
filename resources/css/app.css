@@ -2626,7 +2626,7 @@ img.content-image {
 }
 
 /* ─── Homepage: the shredder story (partials/shred-story) ─── */
-.home-swiss .shred { --t: 12s; margin-top: 64px; }
+.home-swiss .shred { --t: 13s; margin-top: 64px; }
 .shred-title {
   margin: 0;
   font-family: "Inter", var(--sans);
@@ -2655,56 +2655,68 @@ img.content-image {
 .shred-link-text { font: 600 13px "Inter", var(--sans); fill: var(--page); }
 
 /* One loop, shared by everything below: rest in your browser, through the
-   shredder, rest at html.cloud while the link goes ahead, through the second
-   machine, rest in theirs. */
+   shredder, rest at html.cloud, on to the other browser still in shreds. Then
+   the link lands on the lock and the page appears. */
 .shred-move { animation: shred-move var(--t) infinite; }
+.shred-bits { animation: shred-bits var(--t) infinite; }
 .shred-strip { transform-box: fill-box; transform-origin: center; animation: shred-scatter var(--t) infinite; }
 .shred-kept { opacity: 0; animation: shred-kept var(--t) infinite; }
-.shred-link-x { animation: shred-link-x var(--t) infinite; }
-.shred-link-y { animation: shred-link-y var(--t) infinite; }
-.shred-machine { transform-box: fill-box; transform-origin: center; }
-.shred-machine-in { animation: shred-rattle-in var(--t) infinite; }
-.shred-machine-out { animation: shred-rattle-out var(--t) infinite; }
+.shred-result { opacity: 0; animation: shred-result var(--t) infinite; }
+.shred-lock { opacity: 0; transform-box: fill-box; transform-origin: center; animation: shred-lock var(--t) infinite; }
+.shred-link-move { animation: shred-link var(--t) linear infinite; }
+.shred-machine { transform-box: fill-box; transform-origin: center; animation: shred-rattle var(--t) infinite; }
 .shred-still { display: none; }
 .shred.is-paused * { animation-play-state: paused; }
 
 @keyframes shred-move {
   0% { transform: none; opacity: 0; }
-  3%, 12% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45,0,.4,1); }
-  32%, 54% { transform: translateX(300px); animation-timing-function: cubic-bezier(.45,0,.4,1); }
-  74%, 95% { transform: translateX(600px); opacity: 1; }
-  98%, 100% { transform: translateX(600px); opacity: 0; }
+  3%, 10% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45,0,.4,1); }
+  28%, 40% { transform: translateX(300px); animation-timing-function: cubic-bezier(.45,0,.4,1); }
+  56%, 100% { transform: translateX(588px); opacity: 1; }
+}
+@keyframes shred-bits {
+  0%, 75% { opacity: 1; }
+  77%, 100% { opacity: 0; }
 }
 @keyframes shred-scatter {
-  0%, 26% { transform: none; }
-  35%, 54% { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
-  61%, 100% { transform: none; }
+  0%, 23% { transform: none; }
+  31%, 70% { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+  74%, 100% { transform: none; }
 }
 @keyframes shred-kept {
-  0%, 53% { opacity: 0; }
-  54%, 95% { opacity: 1; }
+  0%, 39% { opacity: 0; }
+  40%, 95% { opacity: 1; }
   98%, 100% { opacity: 0; }
 }
-@keyframes shred-link-x {
-  0%, 34% { transform: none; }
-  52%, 100% { transform: translateX(366px); }
+@keyframes shred-result {
+  0%, 74% { opacity: 0; }
+  77%, 95% { opacity: 1; }
+  98%, 100% { opacity: 0; }
 }
-@keyframes shred-link-y {
-  0%, 28% { transform: translateY(20px); opacity: 0; }
-  32%, 34% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.2,.7,.5,1); }
-  43% { transform: translateY(-36px); animation-timing-function: cubic-bezier(.5,0,.8,.3); }
-  52%, 95% { transform: none; opacity: 1; }
-  98%, 100% { transform: none; opacity: 0; }
+@keyframes shred-lock {
+  0%, 54% { opacity: 0; transform: scale(.4); animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
+  58%, 70% { opacity: 1; transform: none; }
+  74%, 100% { opacity: 0; transform: scale(1.7); }
 }
-@keyframes shred-rattle-in {
-  0%, 16%, 27%, 100% { transform: none; }
-  17%, 20%, 23%, 26% { transform: rotate(-1.2deg); }
-  18.5%, 21.5%, 24.5% { transform: rotate(1.2deg); }
+/* Points along .shred-route, slow at both ends */
+@keyframes shred-link {
+  0%, 30% { transform: translateY(20px); opacity: 0; }
+  34%, 45% { transform: none; opacity: 1; }
+  47.67% { transform: translate(10px, -6px); opacity: 1; }
+  50.33% { transform: translate(45px, -20px); opacity: 1; }
+  53% { transform: translate(111px, -35px); opacity: 1; }
+  55.67% { transform: translate(202px, -42px); opacity: 1; }
+  58.33% { transform: translate(301px, -33px); opacity: 1; }
+  61% { transform: translate(386px, -5px); opacity: 1; }
+  63.67% { transform: translate(440px, 37px); opacity: 1; }
+  66.33% { transform: translate(465px, 77px); opacity: 1; }
+  69%, 70% { transform: translate(471px, 94px); opacity: 1; }
+  73%, 100% { transform: translate(471px, 94px); opacity: 0; }
 }
-@keyframes shred-rattle-out {
-  0%, 52%, 100% { transform: none; }
-  54% { transform: scale(1.08); }
-  57%, 69% { transform: none; }
+@keyframes shred-rattle {
+  0%, 13%, 24%, 100% { transform: none; }
+  14%, 17%, 20%, 23% { transform: rotate(-1.2deg); }
+  15.5%, 18.5%, 21.5% { transform: rotate(1.2deg); }
 }
 
 .shred-steps {
@@ -2734,17 +2746,16 @@ img.content-image {
   .shred-more { justify-content: flex-start; }
 }
 @keyframes shred-pan {
-  0%, 14% { transform: none; animation-timing-function: ease-in-out; }
-  32%, 54% { transform: translateX(-25%); animation-timing-function: ease-in-out; }
-  72%, 98% { transform: translateX(-50%); }
+  0%, 12% { transform: none; animation-timing-function: ease-in-out; }
+  28%, 40% { transform: translateX(-25%); animation-timing-function: ease-in-out; }
+  56%, 98% { transform: translateX(-50%); }
   98.01%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .shred-scene, .shred-scene * { animation: none !important; }
-  .shred-move, .shred-kept { display: none; }
+  .shred-move, .shred-kept, .shred-lock, .shred-result { display: none; }
   .shred-still { display: inline; }
-  .shred-link-x { transform: translateX(183px); }
-  .shred-link-y { transform: translateY(-36px); }
+  .shred-link-move { transform: translate(252px, -40px); }
   .shred-scene { width: 100%; }
   .shred-stage { margin-inline: 0; }
 }
