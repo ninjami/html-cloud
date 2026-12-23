@@ -2,6 +2,7 @@ import { shareDocument, slugify } from './share-core.js';
 import { ownerUrl } from './share-links.js';
 import { saveUpload, listUploads, findPreviousVersion } from './uploads-store.js';
 import { replaceUpload, checkHtmlFile } from './replace-upload.js';
+import { recentUploadsHtml, sharedWhen } from './recent-uploads.js';
 
 const dropzone       = document.getElementById('dropzone');
 const fileInput      = document.getElementById('file-input');
@@ -120,38 +121,17 @@ async function updateExisting(upload, file) {
   }
 }
 
-function sharedWhen(upload) {
-  const ts = upload.updatedAt || upload.createdAt;
-  if (!ts) return 'earlier';
-  const days = Math.floor((Date.now() - ts) / 86400000);
-  if (days < 1) return 'today';
-  if (days === 1) return 'yesterday';
-  return 'on ' + new Date(ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-}
-
 // ─── Recent uploads (home page only) ───
 const recentSection = document.getElementById('recent-uploads');
 const recentList    = document.getElementById('recent-uploads-list');
 const recentFile    = document.getElementById('recent-uploads-file');
-const RECENT_LIMIT  = 3;
 let recentTarget    = null;
-
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, (c) => (
-    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
-  ));
-}
 
 function renderRecentUploads() {
   if (!recentSection) return;
-  const items = listUploads().filter((u) => u.editKey).slice(0, RECENT_LIMIT);
-  recentSection.classList.toggle('hidden', items.length === 0);
-  recentList.innerHTML = items.map((u) => `
-    <li class="recent-upload">
-      <a class="recent-upload-name" href="${esc(viewPath(u.id, u.slug))}#${esc(u.viewKey)}">${esc(u.label || u.id)}</a>
-      <span class="recent-upload-when">${esc(sharedWhen(u))}</span>
-      <button type="button" class="link-btn link-btn-ghost-sm" data-update="${esc(u.id)}">Update…</button>
-    </li>`).join('');
+  const html = recentUploadsHtml(listUploads());
+  recentList.innerHTML = html;
+  recentSection.classList.toggle('hidden', html === '');
 }
 
 if (recentSection) {
