@@ -88,25 +88,19 @@ html, body {
 .wordmark {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   text-decoration: none;
 }
-.wordmark-text { display: flex; align-items: baseline; gap: 2px; }
-.wordmark-html {
-  font-family: var(--serif);
+.wordmark .logo-mark { display: block; flex-shrink: 0; }
+.wordmark-text {
+  font-family: "Inter", var(--sans);
   font-size: 22px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
-.wordmark-cloud {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  font-style: italic;
-  color: var(--accent);
-}
+.wordmark-text span { color: var(--accent); }
 
 .topbar-tagline {
   font-family: var(--mono);
@@ -335,9 +329,11 @@ html, body {
 }
 .version-prompt-cancel:hover { color: var(--ink); }
 .uploads-add .version-prompt { margin-top: 0; min-height: 0; padding: 32px 24px; }
-/* No room beside the two links; the footer links the source too. */
+/* No room beside the two links for the icon, or for GitHub, which the footer
+   links too. */
 @media (max-width: 480px) {
   .topbar-github { display: none; }
+  .topbar:has(.topbar-link) .logo-mark { display: none; }
 }
 @media (max-width: 520px) {
   .version-prompt-actions { flex-direction: column; }
@@ -2042,21 +2038,6 @@ img.content-image {
   border-color: var(--accent);
   color: var(--accent-on);
 }
-.wordmark {
-  gap: 0;
-  align-items: baseline;
-  color: var(--ink);
-  text-decoration: none;
-}
-.wordmark::before,
-.wordmark::after {
-  font-family: "Inter", var(--sans);
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: -0.03em;
-}
-.wordmark::before { content: "html"; }
-.wordmark::after { content: ".cloud"; color: var(--accent); }
 .home-swiss .home-main {
   align-items: stretch;
   width: 100%;

@@ -5,7 +5,7 @@
 @section('content')
 <div class="shell">
   <header class="topbar">
-    <a href="/" class="wordmark" aria-label="html.cloud"></a>
+    @include('partials.wordmark')
     <span class="topbar-tagline">encrypted in your browser</span>
   </header>
 

@@ -1,5 +1,5 @@
 <header class="topbar">
-  <a href="/" class="wordmark" aria-label="html.cloud"></a>
+  @include('partials.wordmark')
   <div class="topbar-right">
     <a href="{{ route('mcp') }}" class="topbar-link topbar-link-claude" title="Let Claude share your HTML for you">For Claude</a>
     <a href="{{ route('uploads') }}" class="topbar-link">Your uploads</a>
