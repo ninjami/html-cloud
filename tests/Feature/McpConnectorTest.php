@@ -122,10 +122,13 @@ class McpConnectorTest extends TestCase
         ])->assertHeader('Access-Control-Allow-Origin', '*');
     }
 
-    public function test_the_mcp_page_links_to_this_connector(): void
+    public function test_the_mcp_page_links_to_the_directory_listing_and_gives_the_connector_url(): void
     {
         config(['app.url' => 'https://html.test']);
 
-        $this->get('/mcp')->assertSee('connectorUrl=https%3A%2F%2Fhtml.test%2Fapi%2Fmcp', false);
+        $response = $this->get('/mcp');
+
+        $response->assertSee('href="https://claude.ai/directory/connectors/html-cloud"', false);
+        $response->assertSee('<code>https://html.test/api/mcp</code>', false);
     }
 }
